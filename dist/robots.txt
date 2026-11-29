@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pressiann069-collab.github.io/pndigitalservices/sitemap.xml
+Sitemap: https://pndigitalservices.netlify.app/sitemap.xml
