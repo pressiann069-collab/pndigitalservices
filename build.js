@@ -110,8 +110,8 @@ const OG_HTML = `<html><head><link rel="stylesheet" href="https://fonts.googleap
 <meta property="og:locale:alternate" content="${META[other].locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121418">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="${lang === 'en' ? '' : '../'}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${lang === 'en' ? '' : '../'}apple-touch-icon.png">
 ${keep}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
       return '<!doctype html>\n' + root.outerHTML;
@@ -130,6 +130,7 @@ ${keep}
   await browser.close();
 
   fs.writeFileSync(path.join(OUT, 'favicon.svg'), FAVICON_SVG);
+  fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const alts = ['en', 'bg'].map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${META[l].path}"/>`).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
