@@ -867,12 +867,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     const consent = el('f-consent').checked;
     data.newsletter = consent ? 'yes' : 'no';
     if(consent){
-      // Add the person to the "Website leads" group in MailerLite (double opt-in confirmation email).
+      // Add the person to the "Website leads EN" or "Website leads BG" group in MailerLite,
+      // so they get the welcome email in their language (double opt-in confirmation first).
+      const mlForm = lang === 'bg' ? '205477019874494035' : '205476462752433733';
       const ml = new FormData();
       ml.append('fields[email]', email); ml.append('fields[name]', name);
       if(data.phone) ml.append('fields[phone]', data.phone);
       ml.append('ml-submit','1'); ml.append('anticsrf','true');
-      fetch('https://assets.mailerlite.com/jsonp/2815924/forms/205476462752433733/subscribe', {method:'POST', body:ml, mode:'no-cors'}).catch(()=>{});
+      fetch('https://assets.mailerlite.com/jsonp/2815924/forms/'+mlForm+'/subscribe', {method:'POST', body:ml, mode:'no-cors'}).catch(()=>{});
     }
     btn.disabled = true; m.textContent = T('Sending…');
     fetch('https://formsubmit.co/ajax/pndigitalservices@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
