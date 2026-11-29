@@ -262,6 +262,8 @@ textarea{min-height:120px;resize:vertical}
 form .btn-primary{justify-content:center}
 .opt-lbl{font-weight:400;font-size:.8rem;color:var(--muted)}
 button[disabled]{opacity:.6;cursor:wait}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;line-height:1.45;color:var(--muted);cursor:pointer}
+.consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent);cursor:pointer}
 .form-note{font-size:.85rem;color:var(--muted);text-align:center}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 @media (max-width:520px){.fld-row{grid-template-columns:1fr}}
@@ -597,6 +599,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           </select>
         </div>
         <div class="fld"><label for="f-msg">Tell us briefly about your business</label><textarea id="f-msg" name="message" placeholder="What do you do and what do you want to achieve?"></textarea></div>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="newsletter"><span>Send me occasional marketing tips and offers by email. You can unsubscribe at any time.</span></label>
         <p class="form-msg" id="formMsg" hidden=""></p>
         <button class="btn btn-primary" type="submit" id="f-submit">Send enquiry</button>
         <p class="form-note">No spam. Free 30-min call, zero obligation. We reply within 1 working day.</p>
@@ -624,6 +627,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "Send me occasional marketing tips and offers by email. You can unsubscribe at any time.":"Изпращайте ми полезни маркетинг съвети и оферти по имейл. Мога да се отпиша по всяко време.",
     "Leave this field empty":"Оставете това поле празно",
     "Sending…":"Изпращане…",
     "! We received your enquiry and will reply within 1 working day.":"! Получихме запитването ви и ще отговорим до 1 работен ден.",
@@ -860,12 +864,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     data._template = 'table';
     data._captcha = 'false';
     data.language = lang.toUpperCase();
+    const consent = el('f-consent').checked;
+    data.newsletter = consent ? 'yes' : 'no';
+    if(consent){
+      // Add the person to the "Website leads" group in MailerLite (double opt-in confirmation email).
+      const ml = new FormData();
+      ml.append('fields[email]', email); ml.append('fields[name]', name);
+      if(data.phone) ml.append('fields[phone]', data.phone);
+      ml.append('ml-submit','1'); ml.append('anticsrf','true');
+      fetch('https://assets.mailerlite.com/jsonp/2815924/forms/205476462752433733/subscribe', {method:'POST', body:ml, mode:'no-cors'}).catch(()=>{});
+    }
     btn.disabled = true; m.textContent = T('Sending…');
     fetch('https://formsubmit.co/ajax/pndigitalservices@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
       .then(r=>r.json().then(j=>{ if(!r.ok || String(j.success)==='false') throw new Error(j.message||r.status); }))
       .then(()=>{
         m.textContent = T('Thank you, ')+name+T('! We received your enquiry and will reply within 1 working day.');
-        form.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>{ i.value=''; });
+        form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea').forEach(i=>{ i.value=''; });
+        el('f-consent').checked = false;
       })
       .catch(()=>{ m.classList.add('form-err');
         m.textContent = T('The enquiry was not sent. Please email pndigitalservices@gmail.com or call +359 88 273 8305.'); })
