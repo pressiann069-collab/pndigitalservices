@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://pressiann069-collab.github.io/pndigitalservices/sitemap.xml
