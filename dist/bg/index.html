@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="bg" data-static="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Изработка на сайт и дигитален маркетинг | PN Digital Services</title>
+<meta name="description" content="Изработка на сайт от €490, онлайн магазини, реклама в Google и Facebook и поддръжка на социални мрежи за малкия бизнес. Изчислете цена веднага, консултацията е безплатна.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.example.com/bg/">
+<link rel="alternate" hreflang="en" href="https://www.example.com/">
+<link rel="alternate" hreflang="bg" href="https://www.example.com/bg/">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PN Digital Services">
+<meta property="og:title" content="Изработка на сайт и дигитален маркетинг | PN Digital Services">
+<meta property="og:description" content="Изработка на сайт от €490, онлайн магазини, реклама в Google и Facebook и поддръжка на социални мрежи за малкия бизнес. Изчислете цена веднага, консултацията е безплатна.">
+<meta property="og:url" content="https://www.example.com/bg/">
+<meta property="og:image" content="https://www.example.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121418">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+/* Layout: wide typographic hero + price configurator as the central "tool"; sections alternate light and dark bands */
+:root{
+  --bg:#F2F3EF;
+  --surface:#FFFFFF;
+  --ink:#121418;
+  --muted:#5B6068;
+  --line:#D9DBD4;
+  --accent:#2340E0;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E3E7FD;
+  --signal:#FFB21E;
+  --band:#121418;
+  --band-ink:#F2F3EF;
+  --band-muted:#A3A8B0;
+  --band-line:#2A2E35;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:14px;
+  --max:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1013;--surface:#171A1F;--ink:#EEF0EA;--muted:#9AA0A8;--line:#2A2E35;
+    --accent:#6F86FF;--accent-ink:#0E1013;--accent-soft:#1C2340;--signal:#FFC24D;
+    --band:#1A1E26;--band-ink:#EEF0EA;--band-muted:#9AA0A8;--band-line:#2E333C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1013;--surface:#171A1F;--ink:#EEF0EA;--muted:#9AA0A8;--line:#2A2E35;
+  --accent:#6F86FF;--accent-ink:#0E1013;--accent-soft:#1C2340;--signal:#FFC24D;
+  --band:#1A1E26;--band-ink:#EEF0EA;--band-muted:#9AA0A8;--band-line:#2E333C;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:600 1rem/1 var(--f-body);padding:.95em 1.4em;border-radius:999px;border:1.5px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+section{padding-block:clamp(64px,9vw,120px)}
+.sec-head{display:grid;gap:14px;max-width:760px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:700}
+.sec-head p{color:var(--muted);font-size:1.08rem;max-width:62ch}
+
+/* NAV */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.85rem}
+.logo small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:2px}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:.7em 1.1em;font-size:.92rem}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button,.lang a{text-decoration:none;font:600 .8rem/1 var(--f-mono);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:.55em .8em;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"],.lang a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.btn .lbl-short{display:none}
+@media (max-width:520px){
+  .nav .wrap{gap:10px}
+  .logo-text{display:none}
+  .nav-right{gap:8px}
+  .lang button,.lang a{padding:.5em .6em}
+  .nav .btn-primary{padding:.62em .95em;font-size:.84rem}
+  .nav .btn .lbl-long{display:none}
+  .nav .btn .lbl-short{display:inline}
+}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* HERO */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(32px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(2.5rem,7vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero h1 .hl{color:var(--accent)}
+.hero h1 .under{background:linear-gradient(transparent 68%,var(--signal) 68%,var(--signal) 92%,transparent 92%);padding:0 .06em}
+.hero-lead{margin-top:28px;font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:52ch}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-side{display:grid;gap:14px}
+.ticker{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:16px}
+.ticker-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.ticker-row:last-child{border-bottom:0;padding-bottom:0}
+.ticker-row span{color:var(--muted);font-size:.95rem}
+.ticker-row b{font-family:var(--f-mono);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.78rem;padding:.45em .85em;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;align-items:start}}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{padding:30px 26px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;min-width:0;transition:background .2s ease}
+.svc:hover{background:var(--surface)}
+.svc-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.svc-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.2rem;font-weight:700}
+.svc p{color:var(--muted)}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.93rem}
+.svc li::before{content:"→ ";color:var(--accent);font-weight:700}
+.svc-price{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.svc-price b{color:var(--ink);font-weight:600}
+@media (max-width:960px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.services-grid{grid-template-columns:1fr}}
+
+/* CASE STUDIES */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;grid-template-rows:auto auto auto auto 1fr auto;gap:14px;min-width:0}
+.case-tag{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.case h3{font-size:1.15rem;font-weight:700}
+.case-desc{color:var(--muted)}
+.case ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.93rem}
+.case li::before{content:"→ ";color:var(--accent);font-weight:700}
+.case-insight{align-self:start;background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.case-insight span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.case-insight p{font-weight:600;font-size:.95rem;line-height:1.45}
+.case-type{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:12px;border-top:1px dashed var(--line)}
+.copy-head{display:grid;gap:8px;margin:0 0 24px}
+.cases + .copy-head{margin-top:clamp(40px,6vw,64px)}
+.copy-head h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700}
+.copy-head p{color:var(--muted);max-width:62ch}
+.cases-copy{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-copy{grid-template-rows:auto auto auto auto 1fr auto}
+.case-copy h4{margin:0;font-family:var(--f-body);font-weight:700;font-size:1.05rem}
+.copy-line{font-family:var(--f-display);font-weight:700;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;letter-spacing:-.02em;color:var(--accent);text-wrap:balance}
+@media (max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cases,.cases-copy{grid-template-columns:1fr}}
+
+/* APPROACH CTA */
+.approach-cta{margin-top:clamp(40px,6vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(24px,4vw,40px);border-radius:var(--r);background:var(--band);color:var(--band-ink)}
+.approach-cta > div{display:grid;gap:8px;min-width:0;flex:1 1 320px}
+.approach-cta h3{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700}
+.approach-cta p{color:var(--band-muted);max-width:56ch}
+
+/* CONFIGURATOR (dark band) */
+.band{background:var(--band);color:var(--band-ink)}
+.band .eyebrow,.band .sec-head p{color:var(--band-muted)}
+.calc{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.calc-opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--band-line);border-radius:var(--r);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:var(--band-muted)}
+.opt input{appearance:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--band-muted);display:grid;place-items:center;margin:0;cursor:pointer}
+.opt input:checked{background:var(--signal);border-color:var(--signal)}
+.opt input:checked::after{content:"";width:6px;height:11px;border:solid var(--band);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt:has(input:checked){border-color:var(--signal);background:color-mix(in srgb,var(--signal) 8%,transparent)}
+.opt-name{font-weight:700}
+.opt-desc{color:var(--band-muted);font-size:.9rem}
+.opt-price{font-family:var(--f-mono);font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.opt-price small{display:block;color:var(--band-muted);font-size:.72rem}
+.calc-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px);border-radius:var(--r);background:var(--band-ink);color:var(--band);padding:28px;display:grid;gap:18px}
+.calc-sum .eyebrow{color:color-mix(in srgb,var(--band) 60%,transparent)}
+.sum-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sum-big{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,4vw,3rem);letter-spacing:-.03em;line-height:1}
+.sum-big small{font-family:var(--f-body);font-size:.95rem;font-weight:600;letter-spacing:0}
+.sum-note{font-size:.86rem;color:color-mix(in srgb,var(--band) 65%,transparent)}
+.discount{display:none;font-family:var(--f-mono);font-size:.82rem;background:var(--signal);color:#121418;padding:.4em .7em;border-radius:8px;width:max-content}
+.discount.on{display:block}
+.calc-sum .btn-primary{justify-content:center;background:var(--accent);color:#fff}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-sum{position:static}}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:3px solid var(--ink);min-width:0}
+.step-n{font-family:var(--f-mono);font-size:.82rem;color:var(--accent);font-weight:600}
+.step h3{font-size:1.15rem;font-weight:700}
+.step p{color:var(--muted);font-size:.97rem}
+.step-time{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.why-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.why-item{display:grid;grid-template-columns:150px 1fr;gap:18px;padding-block:20px;border-bottom:1px solid var(--line)}
+.why-item b{font-family:var(--f-display);font-weight:700;font-size:1rem}
+.why-item p{color:var(--muted)}
+.why-quote{font-family:var(--f-display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;letter-spacing:-.015em}
+.why-h{font-weight:400;line-height:1.6}
+.founder{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);max-width:520px}
+.founder-photo{width:72px;height:72px;border-radius:50%;border:2px dashed var(--accent);background:var(--accent-soft);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.founder-body{display:grid;gap:4px}
+.founder-role{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.founder-name{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.founder-text{color:var(--muted);font-size:.95rem}
+.why-quote em{font-style:normal;color:var(--accent)}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+@media (max-width:480px){.why-item{grid-template-columns:1fr;gap:4px}}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--muted);max-width:68ch}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,64px);align-items:start}
+.contact h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.03em}
+.contact-info{display:grid;gap:22px}
+.contact-info p{color:var(--band-muted);font-size:1.05rem;max-width:44ch}
+.cinfo{display:grid;gap:10px}
+.cinfo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--band-line);border-radius:12px;flex-wrap:wrap}
+.cinfo-row span{font-family:var(--f-mono);font-size:.75rem;color:var(--band-muted);letter-spacing:.1em;text-transform:uppercase}
+.chat-btns{display:flex;flex-wrap:wrap;gap:8px}
+.chat-btn{display:inline-flex;align-items:center;padding:.5em 1.05em;border-radius:999px;border:1.5px solid var(--band-line);text-decoration:none;font-weight:600;font-size:.9rem;transition:border-color .15s ease}
+.chat-btn:hover{border-color:var(--band-ink)}
+.cinfo-row b a{text-decoration:none}
+.cinfo-row b a:hover{text-decoration:underline}
+.cinfo-row b{font-weight:600;user-select:all;word-break:break-all}
+form{display:grid;gap:14px;background:var(--surface);color:var(--ink);padding:clamp(22px,3vw,32px);border-radius:var(--r)}
+.fld{display:grid;gap:6px}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+label{font-weight:600;font-size:.9rem}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.8em .9em}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.form-msg{font-size:.92rem;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.form-err{color:#C2361C}
+:root[data-theme="dark"] .form-err{color:#FF8A70}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .form-err{color:#FF8A70}}
+form .btn-primary{justify-content:center}
+.opt-lbl{font-weight:400;font-size:.8rem;color:var(--muted)}
+.form-note{font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+@media (max-width:520px){.fld-row{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--band-line);background:var(--band);color:var(--band-muted);font-size:.9rem}
+footer .foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .foot-nav a{text-decoration:none}
+footer .foot-nav a:hover{color:var(--band-ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px}
+.placeholder{background:color-mix(in srgb,var(--signal) 30%,transparent);border-radius:4px;padding:0 .25em}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://www.example.com/#business","name":"PN Digital Services","url":"https://www.example.com/bg/","logo":"https://www.example.com/favicon.svg","image":"https://www.example.com/og-image.png","description":"Изработка на сайт от €490, онлайн магазини, реклама в Google и Facebook и поддръжка на социални мрежи за малкия бизнес. Изчислете цена веднага, консултацията е безплатна.","areaServed":{"@type":"Country","name":"Bulgaria"},"knowsLanguage":["bg","en"],"priceRange":"€€","email":"pndigitalservices@gmail.com","telephone":"+359882738305","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"pndigitalservices@gmail.com","telephone":"+359882738305","availableLanguage":["Bulgarian","English"]},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Сглобете си пакет и вижте цената веднага","itemListElement":[{"@type":"Offer","priceCurrency":"EUR","price":"490","itemOffered":{"@type":"Service","name":"Сайт-визитка","description":"До 5 страници, контактна форма, основно SEO"}},{"@type":"Offer","priceCurrency":"EUR","price":"1290","itemOffered":{"@type":"Service","name":"Онлайн магазин","description":"Продукти, плащане с карта, доставка с куриер"}},{"@type":"Offer","priceCurrency":"EUR","price":"390","itemOffered":{"@type":"Service","name":"Лого и брандинг","description":"Лого, палитра, шрифтове, кратко ръководство"}},{"@type":"Offer","priceCurrency":"EUR","price":"150","itemOffered":{"@type":"Service","name":"AI снимки и видео","description":"Продуктови визии или кратко AI видео"}},{"@type":"Offer","priceCurrency":"EUR","price":"350","itemOffered":{"@type":"Service","name":"Социални мрежи","description":"Facebook + Instagram, 12 поста и сторита"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"350","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"290","itemOffered":{"@type":"Service","name":"Платена реклама","description":"Meta или Google Ads, без рекламния бюджет"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"290","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"190","itemOffered":{"@type":"Service","name":"Имейл маркетинг и SEO","description":"2 бюлетина и SEO оптимизация всеки месец"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"190","priceCurrency":"EUR","unitCode":"MON"}}]}},{"@context":"https://schema.org","@type":"WebSite","name":"PN Digital Services","url":"https://www.example.com/","inLanguage":"bg"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Колко време отнема изработката на сайт?","acceptedAnswer":{"@type":"Answer","text":"Сайт-визитка е готов за 5 до 10 работни дни, след като получим текстовете и снимките. Онлайн магазин отнема от 2 до 4 седмици в зависимост от броя продукти."}},{"@type":"Question","name":"Включен ли е рекламният бюджет в цената?","acceptedAnswer":{"@type":"Answer","text":"Не. Таксата покрива нашата работа по настройка и управление. Бюджетът за реклама плащате директно на Meta или Google и сами решавате колко да бъде. Препоръчваме минимум €150 на месец за начало."}},{"@type":"Question","name":"Нямам текстове и снимки. Проблем ли е?","acceptedAnswer":{"@type":"Answer","text":"Не е. Можем да напишем текстовете вместо вас и да създадем визии с AI или да организираме фотосесия."}},{"@type":"Question","name":"Как се плаща?","acceptedAnswer":{"@type":"Answer","text":"За еднократните проекти: 50% аванс и 50% при предаване. Месечните услуги се плащат в началото на всеки месец. Издаваме фактура."}},{"@type":"Question","name":"Мога ли сам да редактирам сайта?","acceptedAnswer":{"@type":"Answer","text":"Да. Получавате достъп до админ панел и кратко видео обучение как да сменяте текстове, снимки и продукти."}}]}]</script></head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="PN Digital Services – начало">
+      <span class="logo-mark">PN</span>
+      <span class="logo-text">PN Digital<small>SERVICES</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Основна навигация">
+      <a href="#services">Услуги</a>
+      <a href="#approach">Как мислим</a>
+      <a href="#pricing">Цени</a>
+      <a href="#process">Как работим</a>
+      <a href="#faq">Въпроси</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Език"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="bg" lang="bg" aria-current="page">BG</a></div>
+      <a class="btn btn-primary" href="#contact"><span class="lbl-long">Безплатна консултация</span><span class="lbl-short">Консултация</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Агенция за уеб дизайн и дигитален маркетинг · България</p>
+        <h1 style="margin-top:18px">Повече клиенти <span class="hl">онлайн.</span> <span class="under">Без</span> главоболия.</h1>
+        <p class="hero-lead">PN Digital Services е агенция за уеб дизайн и дигитален маркетинг за малки и средни бизнеси. Изработваме уебсайтове и онлайн магазини, управляваме реклами в Google и Facebook и създаваме съдържание за социалните мрежи. Един екип, една цена, ясни срокове.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#pricing">Изчисли цена за 30 сек.</a>
+          <a class="btn btn-ghost" href="#services">Виж услугите</a>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="Накратко">
+        <div class="ticker">
+          <div class="ticker-row"><span>Първа версия на сайт</span><b>до 10 раб. дни</b></div>
+          <div class="ticker-row"><span>Договори</span><b>Без обвързване за година</b></div>
+          <div class="ticker-row"><span>Собственост</span><b>100% ваша</b></div>
+          <div class="ticker-row"><span>Време за отговор</span><b>До 1 работен ден</b></div>
+        </div>
+        <div class="chips">
+          <span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">SEO</span><span class="chip">AI визии</span><span class="chip">Имейл маркетинг</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Услуги</p>
+        <h2>Всичко, от което бизнесът ви има нужда онлайн</h2>
+        <p>Изберете една услуга или ги комбинирайте в пакет. Всичко се прави от един екип, така че сайтът, рекламите и постовете изглеждат като едно цяло.</p>
+      </div>
+      <div class="services-grid">
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 21h8"></path></svg></div>
+          <h3>Уебсайтове</h3>
+          <p>Бързи, адаптивни сайтове, които изглеждат добре на телефон и водят към запитване.</p>
+          <ul><li>Сайт-визитки и лендинг страници</li><li>Онлайн магазини</li><li>Поддръжка и хостинг</li></ul>
+          <p class="svc-price">от <b>€490</b></p>
+        </article>
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg></div>
+          <h3>Платена реклама</h3>
+          <p>Кампании във Facebook, Instagram и Google, насочени към хората, които реално купуват.</p>
+          <ul><li>Настройка и оптимизация</li><li>Ретаргетинг</li><li>Месечен отчет</li></ul>
+          <p class="svc-price">от <b>€290/мес.</b> + рекламен бюджет</p>
+        </article>
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></div>
+          <h3>Социални мрежи</h3>
+          <p>Поддържаме профилите ви активни с редовни постове, сторита и отговори на съобщения.</p>
+          <ul><li>Контент план за месеца</li><li>12–20 публикации</li><li>Reels и сторита</li></ul>
+          <p class="svc-price">от <b>€350/мес.</b></p>
+        </article>
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16M4 12h16"></path></svg></div>
+          <h3>Брандинг и дизайн</h3>
+          <p>Лого, цветове и шрифтове, които правят бизнеса ви разпознаваем навсякъде.</p>
+          <ul><li>Лого и визуална идентичност</li><li>Визитки, флаери, банери</li><li>Шаблони за постове</li></ul>
+          <p class="svc-price">от <b>€390</b></p>
+        </article>
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"></path></svg></div>
+          <h3>AI снимки и видео</h3>
+          <p>Продуктови снимки, аватари и кратки видеа, създадени с AI, без скъпа фотосесия.</p>
+          <ul><li>Продуктови визии</li><li>Видеа с AI аватар</li><li>Обработка на снимки</li></ul>
+          <p class="svc-price">от <b>€150</b></p>
+        </article>
+        <article class="svc">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
+          <h3>Имейл маркетинг и SEO</h3>
+          <p>Бюлетини и автоматизации, които връщат клиентите, плюс по-добро класиране в Google.</p>
+          <ul><li>Бюлетини и автоматизации</li><li>SEO одит и оптимизация</li><li>Google Business профил</li></ul>
+          <p class="svc-price">от <b>€190/мес.</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR APPROACH -->
+  <section id="approach" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Как мислим</p>
+        <h2>Как подхождаме към вашия маркетинг</h2>
+        <p>Стратегия и анализ за Meta Ads, Google Ads, GA4, имейл, SEO и съдържание, плюс концепции за рекламни кампании. Всяка разработка започва от бизнес целта и завършва с конкретна стъпка, която може да се тества. Това са независими стратегически разработки и одити, които показват как работим.</p>
+      </div>
+      <div class="copy-head">
+        <h3>Стратегия за дигитален маркетинг</h3>
+        <p>Стратегия и анализ за Meta Ads, Google Ads, GA4, имейл, SEO и съдържание.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <p class="case-tag">Meta Ads · Facebook</p>
+          <h3>PN Digital Services</h3>
+          <p class="case-desc">Meta Ads стратегия за качествени запитвания от два сегмента: онлайн магазини и локални бизнеси, които работят със записване на час.</p>
+          <ul><li>Сегментиране на аудиторията и анализ на проблемите ѝ</li><li>Пълна фуния от разпознаваемост до задържане</li><li>Две рекламни групи с отделни послания и оферти</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>Запитването не е равно на качествен клиент. Квалификационните въпроси решават кой продължава напред.</p></div>
+          <p class="case-type">Стратегия за собствената ни агенция</p>
+        </article>
+        <article class="case">
+          <p class="case-tag">Google Analytics 4</p>
+          <h3>Анализ на онлайн магазин</h3>
+          <p class="case-desc">Анализ на данни от GA4 за онлайн магазин: откъде идва трафикът, къде хората се отказват и какво да тестваме след това.</p>
+          <ul><li>Трафик и конверсия по канали</li><li>Фуния от разглеждане на продукт до покупка</li><li>Хипотези с ясна метрика за успех</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>63.4% от сесиите идват като Direct. Преди да местим бюджет, първата стъпка е проверка на маркирането на кампаниите.</p></div>
+          <p class="case-type">Аналитичен одит върху демо данни от GA4</p>
+        </article>
+        <article class="case">
+          <p class="case-tag">Google Ads</p>
+          <h3>Praktiker.bg</h3>
+          <p class="case-desc">Пълна Google Ads стратегия за верига за дом и ремонт: YouTube, Demand Gen, Search и Performance Max.</p>
+          <ul><li>Проучване на ключови думи по намерение</li><li>4 аудитории за ремаркетинг</li><li>30-дневен план за проверка и оптимизация</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>Успехът се мери с ROAS и печалба по категория, а не с кликове и импресии.</p></div>
+          <p class="case-type">Независим стратегически одит</p>
+        </article>
+        <article class="case">
+          <p class="case-tag">Имейл маркетинг</p>
+          <h3>Система за развиване на запитвания в Brevo</h3>
+          <p class="case-desc">Имейл система, която превръща новите абонати в записани консултации, а после в клиенти.</p>
+          <ul><li>5 сегмента според поведението</li><li>Автоматизация за посрещане с условия</li><li>A/B тест: текст, воден от проблема, срещу текст, воден от резултата</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>Записаната консултация не е спечелен клиент. Всеки етап има нужда от свое послание.</p></div>
+          <p class="case-type">Система за автоматизация, изградена в Brevo</p>
+        </article>
+        <article class="case">
+          <p class="case-tag">SEO</p>
+          <h3>Glamira.bg</h3>
+          <p class="case-desc">SEO план за магазин за персонализирани бижута: групи ключови думи, структура на страниците и идеи за линкове.</p>
+          <ul><li>150+ ключови думи, групирани по намерение и страница</li><li>Анализ на конкуренцията в Serpstat</li><li>Препоръки за съдържанието и страниците</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>Ключовите думи работят само в страница, която наистина помага на купувача да избере.</p></div>
+          <p class="case-type">Независим SEO одит</p>
+        </article>
+        <article class="case">
+          <p class="case-tag">Контент маркетинг</p>
+          <h3>PN Digital Services</h3>
+          <p class="case-desc">Система за съдържание за бизнеси с висок марж като дърводелци, автокъщи и дентални клиники.</p>
+          <ul><li>Профил на клиента, изграден чрез проучване</li><li>SMART цел: 30 качествени разговора за 90 дни</li><li>Кратко видео → безплатен материал → имейл → консултация</li></ul>
+          <div class="case-insight"><span>Основен извод</span><p>Гледанията и последователите са сигнали. Целта са качествени запитвания и клиенти.</p></div>
+          <p class="case-type">Стратегия за собствената ни агенция</p>
+        </article>
+      </div>
+      <div class="copy-head">
+        <h3>Копирайтинг</h3>
+        <p>Концепции за рекламни кампании с телевизионни сценарии, постове за социалните мрежи и идеи с инфлуенсъри.</p>
+      </div>
+      <div class="cases cases-copy">
+        <article class="case case-copy">
+          <p class="case-tag">Копирайтинг · Концепция за кампания</p>
+          <h4>Sofia Film Fest</h4>
+          <p class="copy-line">Диванът ти ще го преживее.</p>
+          <p class="case-desc">Кампания, която връща хората от дивана в киносалоните на София. Един ревнив диван превръща оставането вкъщи в нещо, на което можеш да се посмееш и да го оставиш за една вечер.</p>
+          <ul><li>30-секунден ТВ сценарий „Раздялата“</li><li>Три Facebook поста със заглавия и текст</li><li>Активация с трима инфлуенсъри</li></ul>
+          <p class="case-type">Независима концепция за кампания</p>
+        </article>
+        <article class="case case-copy">
+          <p class="case-tag">Копирайтинг · Концепция за кампания</p>
+          <h4>Каменица · „Мъжете знаят защо“</h4>
+          <p class="copy-line">Поводът е извинението. Приятелството е причината.</p>
+          <p class="case-desc">Нов прочит на класически слоган. Приятелите винаги намират повод да се видят, но истинската причина е да са заедно.</p>
+          <ul><li>40-секунден ТВ сценарий „Рафтът“</li><li>Три Facebook поста: мачът, барът, груповият чат</li><li>Активация с двама комедийни инфлуенсъри</li></ul>
+          <p class="case-type">Независима концепция за кампания</p>
+        </article>
+      </div>
+      <div class="approach-cta">
+        <div>
+          <h3>Искате подобна стратегия за вашия бизнес?</h3>
+          <p>Разкажете ни за целите си и ще ви покажем откъде бихме започнали. Първият разговор е безплатен.</p>
+        </div>
+        <a class="btn btn-primary" href="#contact">Запазете безплатна консултация</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR -->
+  <section id="pricing" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Цени</p>
+        <h2>Сглобете си пакет и вижте цената веднага</h2>
+        <p>Отбележете какво ви трябва. При три или повече услуги получавате 10% отстъпка от месечните такси.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-opts" id="calcOpts">
+          <label class="opt"><input type="checkbox" id="o-site" data-name="Business website" data-once="490" checked=""><span><span class="opt-name">Сайт-визитка</span><br><span class="opt-desc">До 5 страници, контактна форма, основно SEO</span></span><span class="opt-price">€490<small>еднократно</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-shop" data-name="Online store" data-once="1290"><span><span class="opt-name">Онлайн магазин</span><br><span class="opt-desc">Продукти, плащане с карта, доставка с куриер</span></span><span class="opt-price">€1,290<small>еднократно</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-brand" data-name="Logo and branding" data-once="390"><span><span class="opt-name">Лого и брандинг</span><br><span class="opt-desc">Лого, палитра, шрифтове, кратко ръководство</span></span><span class="opt-price">€390<small>еднократно</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-ai" data-name="AI photos and video" data-once="150"><span><span class="opt-name">AI снимки и видео</span><br><span class="opt-desc">Продуктови визии или кратко AI видео</span></span><span class="opt-price">€150<small>еднократно</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-social" data-name="Social media" data-month="350" checked=""><span><span class="opt-name">Социални мрежи</span><br><span class="opt-desc">Facebook + Instagram, 12 поста и сторита</span></span><span class="opt-price">€350<small>на месец</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-ads" data-name="Paid advertising" data-month="290"><span><span class="opt-name">Платена реклама</span><br><span class="opt-desc">Meta или Google Ads, без рекламния бюджет</span></span><span class="opt-price">€290<small>на месец</small></span></label>
+          <label class="opt"><input type="checkbox" id="o-email" data-name="Email and SEO" data-month="190"><span><span class="opt-name">Имейл маркетинг и SEO</span><br><span class="opt-desc">2 бюлетина и SEO оптимизация всеки месец</span></span><span class="opt-price">€190<small>на месец</small></span></label>
+        </div>
+        <aside class="calc-sum" aria-live="polite">
+          <p class="eyebrow">Вашият пакет</p>
+          <div class="sum-line"><span>Еднократно</span><b id="sOnce">€490</b></div>
+          <div class="sum-line"><span>Месечно</span><b id="sMonth">€350</b></div>
+          <span class="discount" id="sDisc">−10% от месечните такси</span>
+          <div>
+            <p class="sum-note">Първи месец общо</p>
+            <p class="sum-big" id="sTotal">€840 <small>без ДДС</small></p>
+          </div>
+          <p class="sum-note" id="sPick">Избрано: Сайт-визитка, Социални мрежи</p>
+          <a class="btn btn-primary" href="#contact" id="sCta">Поискай оферта за този пакет</a>
+          <p class="sum-note">Цените са ориентировъчни. Точната оферта получавате след кратък разговор.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Как работим</p>
+        <h2>От първия разговор до първите клиенти</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-n">Стъпка 1</span><h3>Разговор</h3><p>30 минути, в които разбираме бизнеса ви, клиентите и целите. Безплатно и без ангажимент.</p><span class="step-time">Ден 1</span></div>
+        <div class="step"><span class="step-n">Стъпка 2</span><h3>Оферта и план</h3><p>Получавате писмена оферта с точна цена, обхват и срокове. Без скрити такси.</p><span class="step-time">До 2 раб. дни</span></div>
+        <div class="step"><span class="step-n">Стъпка 3</span><h3>Изработка</h3><p>Показваме ви първа версия и правим до два кръга корекции, докато сте доволни.</p><span class="step-time">5–15 раб. дни</span></div>
+        <div class="step"><span class="step-n">Стъпка 4</span><h3>Старт и растеж</h3><p>Пускаме проекта, следим резултатите и всеки месец ви изпращаме кратък отчет.</p><span class="step-time">Всеки месец</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section style="padding-top:0">
+    <div class="wrap why">
+      <div style="display:grid;gap:22px">
+        <h2 class="eyebrow why-h">Защо PN Digital</h2>
+        <p class="why-quote">Не продаваме „присъствие онлайн“. Продаваме <em>запитвания, обаждания и поръчки</em>, и мерим работата си по тях.</p>
+        <div class="founder">
+          <div class="founder-photo" role="img" aria-label="Място за снимка на основателя">PN</div>
+          <div class="founder-body">
+            <p class="founder-role">Основател · Вашият единствен контакт</p>
+            <p class="founder-name"><span class="placeholder">[Твоето име]</span></p>
+            <p class="founder-text">Лично водя всеки проект, от първия разговор до месечния отчет. Винаги знаете кой отговаря и как да се свържете с мен.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-list">
+        <div class="why-item"><b>Един контакт</b><p>Говорите с един човек за всичко: сайт, реклами и постове. Без препращане между фирми.</p></div>
+        <div class="why-item"><b>Фиксирани цени</b><p>Знаете цената преди да започнем. Ако нещо се промени, първо ви питаме.</p></div>
+        <div class="why-item"><b>Без договор за година</b><p>Месечните услуги могат да се прекратят с 30 дни предизвестие.</p></div>
+        <div class="why-item"><b>Всичко е ваше</b><p>Домейнът, сайтът, рекламните профили и файловете остават изцяло ваша собственост.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Въпроси</p>
+        <h2>Често задавани въпроси</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Колко време отнема изработката на сайт?</summary><p>Сайт-визитка е готов за 5 до 10 работни дни, след като получим текстовете и снимките. Онлайн магазин отнема от 2 до 4 седмици в зависимост от броя продукти.</p></details>
+        <details><summary>Включен ли е рекламният бюджет в цената?</summary><p>Не. Таксата покрива нашата работа по настройка и управление. Бюджетът за реклама плащате директно на Meta или Google и сами решавате колко да бъде. Препоръчваме минимум €150 на месец за начало.</p></details>
+        <details><summary>Нямам текстове и снимки. Проблем ли е?</summary><p>Не е. Можем да напишем текстовете вместо вас и да създадем визии с AI или да организираме фотосесия.</p></details>
+        <details><summary>Как се плаща?</summary><p>За еднократните проекти: 50% аванс и 50% при предаване. Месечните услуги се плащат в началото на всеки месец. Издаваме фактура.</p></details>
+        <details><summary>Мога ли сам да редактирам сайта?</summary><p>Да. Получавате достъп до админ панел и кратко видео обучение как да сменяте текстове, снимки и продукти.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="band">
+    <div class="wrap contact">
+      <div class="contact-info">
+        <p class="eyebrow">Контакт</p>
+        <h2>Да поговорим за вашия бизнес</h2>
+        <p>Попълнете формата и ще ви се обадим до един работен ден. Първата консултация е безплатна.</p>
+        <div class="cinfo">
+          <div class="cinfo-row"><span>Имейл</span><b><a href="mailto:pndigitalservices@gmail.com">pndigitalservices@gmail.com</a></b></div>
+          <div class="cinfo-row"><span>Телефон</span><b><a href="tel:+359882738305">+359 88 273 8305</a></b></div>
+          <div class="cinfo-row"><span>Чат</span><div class="chat-btns"><a class="chat-btn" href="viber://chat?number=%2B359882738305">Viber</a><a class="chat-btn" href="https://wa.me/359882738305" target="_blank" rel="noopener">WhatsApp</a></div></div>
+          <div class="cinfo-row"><span>Работно време</span><b>Пон–Пет, 9:00–18:00</b></div>
+        </div>
+      </div>
+      <form id="leadForm" novalidate="">
+        <div class="fld-row">
+          <div class="fld"><label for="f-name">Име</label><input type="text" id="f-name" name="name" autocomplete="name" placeholder="Иван Иванов" required=""></div>
+          <div class="fld"><label for="f-phone">Телефон</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="+359 88 123 4567"></div>
+        </div>
+        <div class="fld"><label for="f-email">Имейл</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="ivan@firma.bg" required=""></div>
+        <div class="fld-row">
+          <div class="fld"><label for="f-link">Сайт или страница в социалните мрежи <span class="opt-lbl">по избор</span></label><input type="text" id="f-link" name="link" inputmode="url" autocomplete="url" placeholder="instagram.com/vashiyatbiznes"></div>
+          <div class="fld"><label for="f-budget">Ориентировъчен бюджет <span class="opt-lbl">по избор</span></label>
+            <select id="f-budget" name="budget"><option>Още не знам</option><option>До €500</option><option>€500 – €1,500</option><option>€1,500+</option></select>
+          </div>
+        </div>
+        <div class="fld"><label for="f-service">От какво имате нужда?</label>
+          <select id="f-service" name="service">
+            <option>Пакет от конфигуратора</option><option>Уебсайт</option><option>Онлайн магазин</option><option>Платена реклама</option><option>Социални мрежи</option><option>Брандинг и дизайн</option><option>AI снимки и видео</option><option>Имейл маркетинг и SEO</option><option>Още не знам</option>
+          </select>
+        </div>
+        <div class="fld"><label for="f-msg">Разкажете накратко за бизнеса си</label><textarea id="f-msg" name="message" placeholder="С какво се занимавате и какво искате да постигнете?"></textarea></div>
+        <p class="form-msg" id="formMsg" hidden=""></p>
+        <button class="btn btn-primary" type="submit">Изпрати запитване</button>
+        <p class="form-note">Без спам. Безплатен 30-минутен разговор без ангажимент. Отговаряме до 1 работен ден.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:6px">
+      <span>© 2026 PN Digital Services</span>
+      <span>Уеб дизайн и дигитален маркетинг в България</span>
+    </div>
+    <nav class="foot-nav" aria-label="Навигация в долната част">
+      <a href="#services">Услуги</a><a href="#approach">Как мислим</a><a href="#pricing">Цени</a><a href="#process">Как работим</a><a href="#faq">Въпроси</a><a href="#contact">Контакт</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const fmt = n => '€' + n.toLocaleString('en-US');
+  let lang = 'en';
+  const STATIC = document.documentElement.dataset.static === '1';
+  const T = k => (lang==='bg' && BG[k]) || k;
+  const BG = {
+    "Free call":"Консултация",
+    "Contracts":"Договори",
+    "No yearly lock-in":"Без обвързване за година",
+    "Ownership":"Собственост",
+    "100% yours":"100% ваша",
+    "Response time":"Време за отговор",
+    "Within 1 working day":"До 1 работен ден",
+    "Our approach":"Как мислим",
+    "Strategy and analytics for Meta Ads, Google Ads, GA4, email, SEO and content, plus ad campaign concepts. Each one starts from a business goal and ends with a concrete, testable next step. These are independent strategy developments and audits that show how we work.":"Стратегия и анализ за Meta Ads, Google Ads, GA4, имейл, SEO и съдържание, плюс концепции за рекламни кампании. Всяка разработка започва от бизнес целта и завършва с конкретна стъпка, която може да се тества. Това са независими стратегически разработки и одити, които показват как работим.",
+    "Independent campaign concept":"Независима концепция за кампания",
+    "Analytics audit on GA4 demo data":"Аналитичен одит върху демо данни от GA4",
+    "Independent strategy audit":"Независим стратегически одит",
+    "Automation system built in Brevo":"Система за автоматизация, изградена в Brevo",
+    "Independent SEO audit":"Независим SEO одит",
+    "Want a similar strategy for your business?":"Искате подобна стратегия за вашия бизнес?",
+    "Tell us about your goals and we'll show you where we would start. The first call is free.":"Разкажете ни за целите си и ще ви покажем откъде бихме започнали. Първият разговор е безплатен.",
+    "Book a free consultation":"Запазете безплатна консултация",
+    "Product visuals or a short AI video":"Продуктови визии или кратко AI видео",
+    "Founder photo placeholder":"Място за снимка на основателя",
+    "Founder · Your single point of contact":"Основател · Вашият единствен контакт",
+    "[Your name]":"[Твоето име]",
+    "I personally lead every project, from the first call to the monthly report. You always know who is responsible and how to reach me.":"Лично водя всеки проект, от първия разговор до месечния отчет. Винаги знаете кой отговаря и как да се свържете с мен.",
+    "Chat":"Чат",
+    "Website or social media link":"Сайт или страница в социалните мрежи",
+    "Estimated budget":"Ориентировъчен бюджет",
+    "optional":"по избор",
+    "Up to €500":"До €500",
+    "instagram.com/yourbusiness":"instagram.com/vashiyatbiznes",
+    "No spam. Free 30-min call, zero obligation. We reply within 1 working day.":"Без спам. Безплатен 30-минутен разговор без ангажимент. Отговаряме до 1 работен ден.",
+    "Digital marketing strategy":"Стратегия за дигитален маркетинг",
+    "Strategy and analytics for Meta Ads, Google Ads, GA4, email, SEO and content.":"Стратегия и анализ за Meta Ads, Google Ads, GA4, имейл, SEO и съдържание.",
+    "Copywriting":"Копирайтинг",
+    "Ad campaign concepts with TV scripts, social media posts and influencer ideas.":"Концепции за рекламни кампании с телевизионни сценарии, постове за социалните мрежи и идеи с инфлуенсъри.",
+    "Copywriting · Campaign concept":"Копирайтинг · Концепция за кампания",
+    "Your sofa will get over it.":"Диванът ти ще го преживее.",
+    "A campaign to bring people from their sofa back to Sofia's cinemas. A jealous sofa turns staying in into something you can laugh at, and leave for one night.":"Кампания, която връща хората от дивана в киносалоните на София. Един ревнив диван превръща оставането вкъщи в нещо, на което можеш да се посмееш и да го оставиш за една вечер.",
+    "30-second TV script, “The Breakup”":"30-секунден ТВ сценарий „Раздялата“",
+    "Three Facebook posts with headlines and copy":"Три Facebook поста със заглавия и текст",
+    "Influencer activation with three creators":"Активация с трима инфлуенсъри",
+    "Kamenitza · “Men know why”":"Каменица · „Мъжете знаят защо“",
+    "The occasion is the excuse. Friendship is the reason.":"Поводът е извинението. Приятелството е причината.",
+    "A fresh take on a classic slogan. Friends always find an excuse to meet up, but the real reason is being together.":"Нов прочит на класически слоган. Приятелите винаги намират повод да се видят, но истинската причина е да са заедно.",
+    "40-second TV script, “The Shelf”":"40-секунден ТВ сценарий „Рафтът“",
+    "Three Facebook posts: the match, the bar, the group chat":"Три Facebook поста: мачът, барът, груповият чат",
+    "Influencer activation with two comedy creators":"Активация с двама комедийни инфлуенсъри",
+    "How we approach your marketing":"Как подхождаме към вашия маркетинг",
+    "Key insight":"Основен извод",
+    "Meta Ads · Facebook":"Meta Ads · Facebook",
+    "Meta Ads strategy for qualified leads from two segments: online stores and local businesses that work by appointment.":"Meta Ads стратегия за качествени запитвания от два сегмента: онлайн магазини и локални бизнеси, които работят със записване на час.",
+    "Audience segmentation and pain-point analysis":"Сегментиране на аудиторията и анализ на проблемите ѝ",
+    "Full funnel from awareness to retention":"Пълна фуния от разпознаваемост до задържане",
+    "Two ad sets with separate messages and offers":"Две рекламни групи с отделни послания и оферти",
+    "A lead is not a qualified lead. Qualifying questions decide who moves forward.":"Запитването не е равно на качествен клиент. Квалификационните въпроси решават кой продължава напред.",
+    "Strategy for our own agency":"Стратегия за собствената ни агенция",
+    "E-commerce analytics":"Анализ на онлайн магазин",
+    "Analysis of GA4 store data: where traffic comes from, where people drop off and what to test next.":"Анализ на данни от GA4 за онлайн магазин: откъде идва трафикът, къде хората се отказват и какво да тестваме след това.",
+    "Traffic by channel and conversion rate":"Трафик и конверсия по канали",
+    "Funnel from product view to purchase":"Фуния от разглеждане на продукт до покупка",
+    "Hypotheses with a clear success metric":"Хипотези с ясна метрика за успех",
+    "63.4% of sessions came in as Direct. Before moving any budget, the first step is to check campaign tagging.":"63.4% от сесиите идват като Direct. Преди да местим бюджет, първата стъпка е проверка на маркирането на кампаниите.",
+    "Full-funnel Google Ads plan for a home and DIY retailer: YouTube, Demand Gen, Search and Performance Max.":"Пълна Google Ads стратегия за верига за дом и ремонт: YouTube, Demand Gen, Search и Performance Max.",
+    "Keyword research by search intent":"Проучване на ключови думи по намерение",
+    "4 remarketing audiences":"4 аудитории за ремаркетинг",
+    "30-day validation and optimisation plan":"30-дневен план за проверка и оптимизация",
+    "Success is measured by ROAS and profit per category, not by clicks or impressions.":"Успехът се мери с ROAS и печалба по категория, а не с кликове и импресии.",
+    "Email marketing":"Имейл маркетинг",
+    "Lead nurture system in Brevo":"Система за развиване на запитвания в Brevo",
+    "An email system that turns new subscribers into booked consultations and then clients.":"Имейл система, която превръща новите абонати в записани консултации, а после в клиенти.",
+    "5 segments based on behaviour":"5 сегмента според поведението",
+    "Welcome automation with conditions":"Автоматизация за посрещане с условия",
+    "A/B test: problem-led vs outcome-led copy":"A/B тест: текст, воден от проблема, срещу текст, воден от резултата",
+    "A booked consultation is not a won client. Each stage needs its own message.":"Записаната консултация не е спечелен клиент. Всеки етап има нужда от свое послание.",
+    "SEO plan for a personalised jewellery store: keyword clusters, page structure and link building ideas.":"SEO план за магазин за персонализирани бижута: групи ключови думи, структура на страниците и идеи за линкове.",
+    "150+ keywords grouped by intent and page":"150+ ключови думи, групирани по намерение и страница",
+    "Competitor analysis in Serpstat":"Анализ на конкуренцията в Serpstat",
+    "Content and on-page recommendations":"Препоръки за съдържанието и страниците",
+    "Keywords only work inside a page that actually helps the buyer choose.":"Ключовите думи работят само в страница, която наистина помага на купувача да избере.",
+    "Content marketing":"Контент маркетинг",
+    "Content system for high-margin businesses such as carpenters, car dealers and dental clinics.":"Система за съдържание за бизнеси с висок марж като дърводелци, автокъщи и дентални клиники.",
+    "Research-based buyer persona":"Профил на клиента, изграден чрез проучване",
+    "SMART goal: 30 qualified calls in 90 days":"SMART цел: 30 качествени разговора за 90 дни",
+    "Short video → lead magnet → email → consultation":"Кратко видео → безплатен материал → имейл → консултация",
+    "Views and followers are signals. The goal is qualified leads and clients.":"Гледанията и последователите са сигнали. Целта са качествени запитвания и клиенти.",
+    'PN Digital Services – home':'PN Digital Services – начало','Main navigation':'Основна навигация','Language':'Език',
+    'Services':'Услуги','Pricing':'Цени','How we work':'Как работим','FAQ':'Въпроси','Free consultation':'Безплатна консултация',
+    'Web design & digital marketing agency · Bulgaria':'Агенция за уеб дизайн и дигитален маркетинг · България','More customers':'Повече клиенти','online.':'онлайн.','Zero':'Без','headaches.':'главоболия.',
+    'PN Digital Services is a web design and digital marketing agency for small and medium businesses. We build websites and online stores, run Google and Facebook ads, and create social media content. One team, one price, clear deadlines.':'PN Digital Services е агенция за уеб дизайн и дигитален маркетинг за малки и средни бизнеси. Изработваме уебсайтове и онлайн магазини, управляваме реклами в Google и Facebook и създаваме съдържание за социалните мрежи. Един екип, една цена, ясни срокове.',
+    'Get a price in 30 seconds':'Изчисли цена за 30 сек.','See our services':'Виж услугите','At a glance':'Накратко',
+    'Business website':'Сайт-визитка','Online store':'Онлайн магазин','Social media':'Социални мрежи',
+    'First website draft':'Първа версия на сайт','within 10 working days':'до 10 раб. дни','AI visuals':'AI визии','Email marketing':'Имейл маркетинг',
+    'Everything your business needs online':'Всичко, от което бизнесът ви има нужда онлайн',
+    'Pick a single service or combine several into a package. One team does it all, so your website, ads and posts look like they belong together.':'Изберете една услуга или ги комбинирайте в пакет. Всичко се прави от един екип, така че сайтът, рекламите и постовете изглеждат като едно цяло.',
+    'Websites':'Уебсайтове','Fast, responsive websites that look great on a phone and turn visitors into enquiries.':'Бързи, адаптивни сайтове, които изглеждат добре на телефон и водят към запитване.',
+    'Business sites and landing pages':'Сайт-визитки и лендинг страници','Online stores':'Онлайн магазини','Maintenance and hosting':'Поддръжка и хостинг','from':'от',
+    'Paid advertising':'Платена реклама','Facebook, Instagram and Google campaigns aimed at the people who actually buy.':'Кампании във Facebook, Instagram и Google, насочени към хората, които реално купуват.',
+    'Setup and optimisation':'Настройка и оптимизация','Retargeting':'Ретаргетинг','Monthly report':'Месечен отчет','€290/mo':'€290/мес.','+ ad budget':'+ рекламен бюджет',
+    'We keep your profiles active with regular posts, stories and replies to messages.':'Поддържаме профилите ви активни с редовни постове, сторита и отговори на съобщения.',
+    'Monthly content plan':'Контент план за месеца','12–20 posts':'12–20 публикации','Reels and stories':'Reels и сторита','€350/mo':'€350/мес.',
+    'Branding and design':'Брандинг и дизайн','A logo, colours and fonts that make your business recognisable everywhere.':'Лого, цветове и шрифтове, които правят бизнеса ви разпознаваем навсякъде.',
+    'Logo and visual identity':'Лого и визуална идентичност','Business cards, flyers, banners':'Визитки, флаери, банери','Social post templates':'Шаблони за постове',
+    'AI photos and video':'AI снимки и видео','Product shots, avatars and short videos made with AI, without an expensive photo shoot.':'Продуктови снимки, аватари и кратки видеа, създадени с AI, без скъпа фотосесия.',
+    'Product visuals':'Продуктови визии','AI avatar videos':'Видеа с AI аватар','Photo editing':'Обработка на снимки',
+    'Email marketing and SEO':'Имейл маркетинг и SEO','Newsletters and automations that bring customers back, plus better rankings on Google.':'Бюлетини и автоматизации, които връщат клиентите, плюс по-добро класиране в Google.',
+    'Newsletters and automations':'Бюлетини и автоматизации','SEO audit and optimisation':'SEO одит и оптимизация','Google Business Profile':'Google Business профил','€190/mo':'€190/мес.',
+    'Build your package and see the price instantly':'Сглобете си пакет и вижте цената веднага',
+    'Tick what you need. Choose three or more services and get 10% off the monthly fees.':'Отбележете какво ви трябва. При три или повече услуги получавате 10% отстъпка от месечните такси.',
+    'Up to 5 pages, contact form, basic SEO':'До 5 страници, контактна форма, основно SEO','one-off':'еднократно','One-off':'Еднократно','per month':'на месец',
+    'Products, card payments, courier delivery':'Продукти, плащане с карта, доставка с куриер','Logo and branding':'Лого и брандинг',
+    'Logo, colour palette, fonts, short brand guide':'Лого, палитра, шрифтове, кратко ръководство','Facebook + Instagram, 12 posts plus stories':'Facebook + Instagram, 12 поста и сторита',
+    'Meta or Google Ads, ad budget not included':'Meta или Google Ads, без рекламния бюджет','Email and SEO':'Имейл и SEO','2 newsletters and SEO work every month':'2 бюлетина и SEO оптимизация всеки месец',
+    'Your package':'Вашият пакет','Monthly':'Месечно','−10% on monthly fees':'−10% от месечните такси','First month total':'Първи месец общо','excl. VAT':'без ДДС',
+    'Request a quote for this package':'Поискай оферта за този пакет','Prices are indicative. You get an exact quote after a short call.':'Цените са ориентировъчни. Точната оферта получавате след кратък разговор.',
+    'Selected: ':'Избрано: ','Select at least one service':'Изберете поне една услуга','Package':'Пакет','monthly':'месечно',
+    'From the first call to your first customers':'От първия разговор до първите клиенти',
+    'Step 1':'Стъпка 1','Step 2':'Стъпка 2','Step 3':'Стъпка 3','Step 4':'Стъпка 4','Call':'Разговор',
+    '30 minutes to understand your business, your customers and your goals. Free, no commitment.':'30 минути, в които разбираме бизнеса ви, клиентите и целите. Безплатно и без ангажимент.',
+    'Day 1':'Ден 1','Quote and plan':'Оферта и план','You get a written quote with the exact price, scope and deadlines. No hidden fees.':'Получавате писмена оферта с точна цена, обхват и срокове. Без скрити такси.',
+    'Within 2 working days':'До 2 раб. дни','Build':'Изработка','We show you a first version and do up to two rounds of changes until you are happy.':'Показваме ви първа версия и правим до два кръга корекции, докато сте доволни.',
+    '5–15 working days':'5–15 раб. дни','Launch and grow':'Старт и растеж','We launch, track the results and send you a short report every month.':'Пускаме проекта, следим резултатите и всеки месец ви изпращаме кратък отчет.','Every month':'Всеки месец',
+    'Why PN Digital':'Защо PN Digital','We don\'t sell an "online presence". We sell':'Не продаваме „присъствие онлайн“. Продаваме','enquiries, calls and orders':'запитвания, обаждания и поръчки',
+    ', and we measure our work by them.':', и мерим работата си по тях.',
+    'One contact':'Един контакт','You talk to one person about everything: website, ads and posts. No bouncing between agencies.':'Говорите с един човек за всичко: сайт, реклами и постове. Без препращане между фирми.',
+    'Fixed prices':'Фиксирани цени','You know the price before we start. If anything changes, we ask you first.':'Знаете цената преди да започнем. Ако нещо се промени, първо ви питаме.',
+    'No yearly contract':'Без договор за година','Monthly services can be cancelled with 30 days\' notice.':'Месечните услуги могат да се прекратят с 30 дни предизвестие.',
+    'You own it':'Всичко е ваше','Your domain, website, ad accounts and files stay fully yours.':'Домейнът, сайтът, рекламните профили и файловете остават изцяло ваша собственост.',
+    'Frequently asked questions':'Често задавани въпроси',
+    'How long does it take to build a website?':'Колко време отнема изработката на сайт?',
+    'A business website is ready in 5 to 10 working days once we have your texts and photos. An online store takes 2 to 4 weeks, depending on the number of products.':'Сайт-визитка е готов за 5 до 10 работни дни, след като получим текстовете и снимките. Онлайн магазин отнема от 2 до 4 седмици в зависимост от броя продукти.',
+    'Is the ad budget included in the price?':'Включен ли е рекламният бюджет в цената?',
+    'No. Our fee covers setup and management. You pay the ad budget directly to Meta or Google and decide how much it is. We recommend at least €150 per month to start.':'Не. Таксата покрива нашата работа по настройка и управление. Бюджетът за реклама плащате директно на Meta или Google и сами решавате колко да бъде. Препоръчваме минимум €150 на месец за начало.',
+    'I don\'t have texts or photos. Is that a problem?':'Нямам текстове и снимки. Проблем ли е?',
+    'Not at all. We can write the copy for you and create visuals with AI, or arrange a photo shoot.':'Не е. Можем да напишем текстовете вместо вас и да създадем визии с AI или да организираме фотосесия.',
+    'How does payment work?':'Как се плаща?',
+    'For one-off projects: 50% upfront and 50% on delivery. Monthly services are paid at the start of each month. We issue an invoice.':'За еднократните проекти: 50% аванс и 50% при предаване. Месечните услуги се плащат в началото на всеки месец. Издаваме фактура.',
+    'Can I edit the website myself?':'Мога ли сам да редактирам сайта?',
+    'Yes. You get access to an admin panel and a short video guide on changing texts, photos and products.':'Да. Получавате достъп до админ панел и кратко видео обучение как да сменяте текстове, снимки и продукти.',
+    'Contact':'Контакт','Let\'s talk about your business':'Да поговорим за вашия бизнес',
+    'Fill in the form and we\'ll call you back within one working day. The first consultation is free.':'Попълнете формата и ще ви се обадим до един работен ден. Първата консултация е безплатна.',
+    'Email':'Имейл','Phone':'Телефон','Hours':'Работно време','Mon–Fri, 9:00–18:00':'Пон–Пет, 9:00–18:00',
+    'Name':'Име','John Smith':'Иван Иванов','john@company.com':'ivan@firma.bg','What do you need?':'От какво имате нужда?',
+    'Package from the configurator':'Пакет от конфигуратора','Website':'Уебсайт','Not sure yet':'Още не знам',
+    'Tell us briefly about your business':'Разкажете накратко за бизнеса си','What do you do and what do you want to achieve?':'С какво се занимавате и какво искате да постигнете?',
+    'Send enquiry':'Изпрати запитване','Web design and digital marketing in Bulgaria':'Уеб дизайн и дигитален маркетинг в България','Footer navigation':'Навигация в долната част',
+    'Please enter your name.':'Моля, въведете име.','Please enter a valid email, for example john@company.com.':'Моля, въведете валиден имейл, например ivan@firma.bg.',
+    'Thank you, ':'Благодарим, ','! This is a demo version: the form is not connected to email yet, so your enquiry was not sent.':'! Това е демо версия: формата все още не е свързана с имейл, затова запитването не е изпратено.',
+    'PN Digital Services – websites, ads, social media and content for businesses that want more customers.':'PN Digital Services – уебсайтове, реклама, социални мрежи и съдържание за бизнеси, които искат повече клиенти.'
+  };
+  const ORIG = new WeakMap();
+  function swapText(node){
+    if(!ORIG.has(node)) ORIG.set(node, node.nodeValue);
+    const en = ORIG.get(node), key = en.trim();
+    if(!key || !(key in BG)) return;
+    const lead = en.match(/^\s*/)[0], trail = en.match(/\s*$/)[0];
+    node.nodeValue = lang==='bg' ? lead + BG[key] + trail : en;
+  }
+  function swapAttr(elm, attr){
+    const k = 'en' + attr.replace(/-/g,'');
+    if(!(k in elm.dataset)) elm.dataset[k] = elm.getAttribute(attr);
+    const en = elm.dataset[k];
+    elm.setAttribute(attr, lang==='bg' && BG[en] ? BG[en] : en);
+  }
+  function applyLang(){
+    document.documentElement.lang = lang;
+    if(STATIC){ update(); return; }
+    const skip = new Set(['sOnce','sMonth','sTotal','sPick','formMsg']);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n=>{
+      for(let p=n.parentElement;p;p=p.parentElement){ if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||skip.has(p.id)) return NodeFilter.FILTER_REJECT; }
+      return NodeFilter.FILTER_ACCEPT; }});
+    const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(swapText);
+    document.querySelectorAll('[placeholder]').forEach(e=>swapAttr(e,'placeholder'));
+    document.querySelectorAll('[aria-label]').forEach(e=>swapAttr(e,'aria-label'));
+    const md = document.querySelector('meta[name="description"]'); if(md) swapAttr(md,'content');
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+    document.getElementById('formMsg').hidden = true;
+    update();
+  }
+  function setLang(l){ lang = l; try{ localStorage.setItem('pn-lang', l); }catch(e){} applyLang(); }
+  const opts = [...document.querySelectorAll('#calcOpts input')];
+  const el = id => document.getElementById(id);
+  let summary = '';
+  function update(){
+    let once=0, month=0; const picked=[];
+    opts.forEach(o=>{ if(!o.checked) return; picked.push(T(o.dataset.name));
+      once += +(o.dataset.once||0); month += +(o.dataset.month||0); });
+    const disc = picked.length>=3 && month>0;
+    if(disc) month = Math.round(month*0.9);
+    el('sOnce').textContent = fmt(once);
+    el('sMonth').textContent = fmt(month);
+    el('sDisc').classList.toggle('on', disc);
+    el('sTotal').innerHTML = fmt(once+month) + ' <small>'+T('excl. VAT')+'</small>';
+    el('sPick').textContent = picked.length ? T('Selected: ') + picked.join(', ') : T('Select at least one service');
+    summary = picked.length ? `${T('Package')}: ${picked.join(', ')} (${T('one-off')} ${fmt(once)}, ${T('monthly')} ${fmt(month)})` : '';
+  }
+  // A business website and an online store are alternatives: picking one clears the other.
+  const EXCLUSIVE = {'o-site':'o-shop','o-shop':'o-site'};
+  opts.forEach(o=>o.addEventListener('change',()=>{
+    if(o.checked && EXCLUSIVE[o.id]) el(EXCLUSIVE[o.id]).checked = false;
+    update();
+  }));
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let saved=null; try{ saved = localStorage.getItem('pn-lang'); }catch(e){}
+  lang = STATIC ? document.documentElement.lang : (saved || ((navigator.language||'').toLowerCase().startsWith('bg') ? 'bg' : 'en'));
+  applyLang();
+
+  el('sCta').addEventListener('click',()=>{
+    const sel = el('f-service'); sel.selectedIndex = 0;
+    const msg = el('f-msg');
+    if(!summary) return;
+    const pkgLine = /^(Package|Пакет):[^\n]*/;
+    if(pkgLine.test(msg.value)) msg.value = msg.value.replace(pkgLine, summary);
+    else msg.value = summary + (msg.value ? '\n\n'+msg.value : '\n\n');
+  });
+
+  el('leadForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const m = el('formMsg'); m.hidden=false; m.classList.remove('form-err');
+    const name = el('f-name').value.trim(), email = el('f-email').value.trim();
+    if(!name){ m.textContent=T('Please enter your name.'); m.classList.add('form-err'); el('f-name').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(email)){ m.textContent=T('Please enter a valid email, for example john@company.com.'); m.classList.add('form-err'); el('f-email').focus(); return; }
+    m.textContent = T('Thank you, ')+name+T('! This is a demo version: the form is not connected to email yet, so your enquiry was not sent.');
+  });
+})();
+</script>
+
+
+</body></html>
