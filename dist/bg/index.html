@@ -165,6 +165,28 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 @media (max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.cases,.cases-copy{grid-template-columns:1fr}}
 
+/* SOCIAL MEDIA BY PLATFORM */
+.plat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:10px;min-width:0}
+.plat-badge{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;font:800 .95rem/1 var(--f-display);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.plat-setup .plat-badge{background:var(--accent);color:var(--accent-ink);font-size:1.3rem}
+.plat h3{font-size:1.1rem;font-weight:700}
+.plat-tag{color:var(--muted);font-size:.95rem}
+.plat ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:.92rem;align-self:start}
+.plat li::before{content:"→ ";color:var(--accent);font-weight:700}
+.plat-price{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.plat-price b{color:var(--ink);font-weight:600;font-size:1rem}
+.plat-note{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.plat-note p{color:var(--muted);max-width:62ch}
+.plat-note b{color:var(--ink)}
+.svc-price a{color:var(--accent);font-weight:600;white-space:nowrap}
+.calc-group{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);margin-top:8px}
+.calc-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt-s{padding:14px 16px;gap:12px}
+.opt-s .opt-desc{font-size:.82rem}
+@media (max-width:1060px){.plat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.plat-grid{grid-template-columns:1fr}.calc-social{grid-template-columns:1fr}}
+
 /* APPROACH CTA */
 .approach-cta{margin-top:clamp(40px,6vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(24px,4vw,40px);border-radius:var(--r);background:var(--band);color:var(--band-ink)}
 .approach-cta > div{display:grid;gap:8px;min-width:0;flex:1 1 320px}
@@ -194,6 +216,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .sum-note{font-size:.86rem;color:color-mix(in srgb,var(--band) 65%,transparent)}
 .discount{display:none;font-family:var(--f-mono);font-size:.82rem;background:var(--signal);color:#121418;padding:.4em .7em;border-radius:8px;width:max-content}
 .discount.on{display:block}
+.discount + .discount.on{margin-top:-10px}
 .calc-sum .btn-primary{justify-content:center;background:var(--accent);color:#fff}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.calc-sum{position:static}}
 
@@ -275,7 +298,7 @@ footer .foot-nav a:hover{color:var(--band-ink)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px}
 .placeholder{background:color-mix(in srgb,var(--signal) 30%,transparent);border-radius:4px;padding:0 .25em}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://pndigitalservices.netlify.app/#business","name":"PN Digital Services","url":"https://pndigitalservices.netlify.app/bg/","logo":"https://pndigitalservices.netlify.app/favicon.svg","image":"https://pndigitalservices.netlify.app/og-image.png","description":"Изработка на сайт от €490, онлайн магазини, реклама в Google и Facebook и поддръжка на социални мрежи за малкия бизнес. Изчислете цена веднага, консултацията е безплатна.","areaServed":{"@type":"Country","name":"Bulgaria"},"knowsLanguage":["bg","en"],"priceRange":"€€","email":"pndigitalservices@gmail.com","telephone":"+359882738305","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"pndigitalservices@gmail.com","telephone":"+359882738305","availableLanguage":["Bulgarian","English"]},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Сглобете си пакет и вижте цената веднага","itemListElement":[{"@type":"Offer","priceCurrency":"EUR","price":"490","itemOffered":{"@type":"Service","name":"Сайт-визитка","description":"До 5 страници, контактна форма, основно SEO"}},{"@type":"Offer","priceCurrency":"EUR","price":"1290","itemOffered":{"@type":"Service","name":"Онлайн магазин","description":"Продукти, плащане с карта, доставка с куриер"}},{"@type":"Offer","priceCurrency":"EUR","price":"390","itemOffered":{"@type":"Service","name":"Лого и брандинг","description":"Лого, палитра, шрифтове, кратко ръководство"}},{"@type":"Offer","priceCurrency":"EUR","price":"150","itemOffered":{"@type":"Service","name":"AI снимки и видео","description":"Продуктови визии или кратко AI видео"}},{"@type":"Offer","priceCurrency":"EUR","price":"350","itemOffered":{"@type":"Service","name":"Социални мрежи","description":"Facebook + Instagram, 12 поста и сторита"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"350","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"290","itemOffered":{"@type":"Service","name":"Платена реклама","description":"Meta или Google Ads, без рекламния бюджет"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"290","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"190","itemOffered":{"@type":"Service","name":"Имейл маркетинг и SEO","description":"2 бюлетина и SEO оптимизация всеки месец"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"190","priceCurrency":"EUR","unitCode":"MON"}}]}},{"@context":"https://schema.org","@type":"WebSite","name":"PN Digital Services","url":"https://pndigitalservices.netlify.app/","inLanguage":"bg"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Колко време отнема изработката на сайт?","acceptedAnswer":{"@type":"Answer","text":"Сайт-визитка е готов за 5 до 10 работни дни, след като получим текстовете и снимките. Онлайн магазин отнема от 2 до 4 седмици в зависимост от броя продукти."}},{"@type":"Question","name":"Включен ли е рекламният бюджет в цената?","acceptedAnswer":{"@type":"Answer","text":"Не. Таксата покрива нашата работа по настройка и управление. Бюджетът за реклама плащате директно на Meta или Google и сами решавате колко да бъде. Препоръчваме минимум €150 на месец за начало."}},{"@type":"Question","name":"Нямам текстове и снимки. Проблем ли е?","acceptedAnswer":{"@type":"Answer","text":"Не е. Можем да напишем текстовете вместо вас и да създадем визии с AI или да организираме фотосесия."}},{"@type":"Question","name":"Как се плаща?","acceptedAnswer":{"@type":"Answer","text":"За еднократните проекти: 50% аванс и 50% при предаване. Месечните услуги се плащат в началото на всеки месец. Издаваме фактура."}},{"@type":"Question","name":"Мога ли сам да редактирам сайта?","acceptedAnswer":{"@type":"Answer","text":"Да. Получавате достъп до админ панел и кратко видео обучение как да сменяте текстове, снимки и продукти."}}]}]</script></head>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://pndigitalservices.netlify.app/#business","name":"PN Digital Services","url":"https://pndigitalservices.netlify.app/bg/","logo":"https://pndigitalservices.netlify.app/favicon.svg","image":"https://pndigitalservices.netlify.app/og-image.png","description":"Изработка на сайт от €490, онлайн магазини, реклама в Google и Facebook и поддръжка на социални мрежи за малкия бизнес. Изчислете цена веднага, консултацията е безплатна.","areaServed":{"@type":"Country","name":"Bulgaria"},"knowsLanguage":["bg","en"],"priceRange":"€€","email":"pndigitalservices@gmail.com","telephone":"+359882738305","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"pndigitalservices@gmail.com","telephone":"+359882738305","availableLanguage":["Bulgarian","English"]},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Сглобете си пакет и вижте цената веднага","itemListElement":[{"@type":"Offer","priceCurrency":"EUR","price":"490","itemOffered":{"@type":"Service","name":"Сайт-визитка","description":"До 5 страници, контактна форма, основно SEO"}},{"@type":"Offer","priceCurrency":"EUR","price":"1290","itemOffered":{"@type":"Service","name":"Онлайн магазин","description":"Продукти, плащане с карта, доставка с куриер"}},{"@type":"Offer","priceCurrency":"EUR","price":"390","itemOffered":{"@type":"Service","name":"Лого и брандинг","description":"Лого, палитра, шрифтове, кратко ръководство"}},{"@type":"Offer","priceCurrency":"EUR","price":"150","itemOffered":{"@type":"Service","name":"AI снимки и видео","description":"Продуктови визии или кратко AI видео"}},{"@type":"Offer","priceCurrency":"EUR","price":"250","itemOffered":{"@type":"Service","name":"Instagram","description":"Снимки, карусели, Reels и сторита"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"250","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"200","itemOffered":{"@type":"Service","name":"Facebook","description":"Постове, поддръжка на страницата, събития"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"200","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"350","itemOffered":{"@type":"Service","name":"TikTok","description":"8 кратки видеа със сценарий и монтаж"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"350","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"400","itemOffered":{"@type":"Service","name":"YouTube","description":"2 дълги видеа и 4 Shorts"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"400","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"250","itemOffered":{"@type":"Service","name":"LinkedIn","description":"8 поста и 1 статия"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"250","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"150","itemOffered":{"@type":"Service","name":"X (Twitter)","description":"20 поста и нишки"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"150","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"120","itemOffered":{"@type":"Service","name":"Threads","description":"20 поста, съдържание, споделено с X"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"120","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"90","itemOffered":{"@type":"Service","name":"Настройка на профил","description":"Снимка, корица, описание и линкове за всяка избрана платформа"}},{"@type":"Offer","priceCurrency":"EUR","price":"290","itemOffered":{"@type":"Service","name":"Платена реклама","description":"Meta или Google Ads, без рекламния бюджет"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"290","priceCurrency":"EUR","unitCode":"MON"}},{"@type":"Offer","priceCurrency":"EUR","price":"190","itemOffered":{"@type":"Service","name":"Имейл маркетинг и SEO","description":"2 бюлетина и SEO оптимизация всеки месец"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"190","priceCurrency":"EUR","unitCode":"MON"}}]}},{"@context":"https://schema.org","@type":"WebSite","name":"PN Digital Services","url":"https://pndigitalservices.netlify.app/","inLanguage":"bg"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Колко време отнема изработката на сайт?","acceptedAnswer":{"@type":"Answer","text":"Сайт-визитка е готов за 5 до 10 работни дни, след като получим текстовете и снимките. Онлайн магазин отнема от 2 до 4 седмици в зависимост от броя продукти."}},{"@type":"Question","name":"Включен ли е рекламният бюджет в цената?","acceptedAnswer":{"@type":"Answer","text":"Не. Таксата покрива нашата работа по настройка и управление. Бюджетът за реклама плащате директно на Meta или Google и сами решавате колко да бъде. Препоръчваме минимум €150 на месец за начало."}},{"@type":"Question","name":"Нямам текстове и снимки. Проблем ли е?","acceptedAnswer":{"@type":"Answer","text":"Не е. Можем да напишем текстовете вместо вас и да създадем визии с AI или да организираме фотосесия."}},{"@type":"Question","name":"Как се плаща?","acceptedAnswer":{"@type":"Answer","text":"За еднократните проекти: 50% аванс и 50% при предаване. Месечните услуги се плащат в началото на всеки месец. Издаваме фактура."}},{"@type":"Question","name":"Мога ли сам да редактирам сайта?","acceptedAnswer":{"@type":"Answer","text":"Да. Получавате достъп до админ панел и кратко видео обучение как да сменяте текстове, снимки и продукти."}}]}]</script></head>
 <body>
 
 <header class="nav">
@@ -286,6 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </a>
     <nav class="nav-links" aria-label="Основна навигация">
       <a href="#services">Услуги</a>
+      <a href="#social">Социални мрежи</a>
       <a href="#approach">Как мислим</a>
       <a href="#pricing">Цени</a>
       <a href="#process">Как работим</a>
@@ -351,9 +375,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <article class="svc">
           <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></div>
           <h3>Социални мрежи</h3>
-          <p>Поддържаме профилите ви активни с редовни постове, сторита и отговори на съобщения.</p>
-          <ul><li>Контент план за месеца</li><li>12–20 публикации</li><li>Reels и сторита</li></ul>
-          <p class="svc-price">от <b>€350/мес.</b></p>
+          <p>Съдържание и комуникация във всички големи мрежи. Избирате само тези, които ползват вашите клиенти.</p>
+          <ul><li>Instagram, Facebook, TikTok, YouTube</li><li>LinkedIn, X и Threads</li><li>Настройка и оптимизация на профили</li></ul>
+          <p class="svc-price">от <b>€120/мес.</b> на платформа · <a href="#social">Вижте всички платформи</a></p>
         </article>
         <article class="svc">
           <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16M4 12h16"></path></svg></div>
@@ -376,6 +400,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <ul><li>Бюлетини и автоматизации</li><li>SEO одит и оптимизация</li><li>Google Business профил</li></ul>
           <p class="svc-price">от <b>€190/мес.</b></p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA BY PLATFORM -->
+  <section id="social" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Социални мрежи</p>
+        <h2>Всяка платформа, поддържана от нас</h2>
+        <p>Изберете мрежите, в които са вашите клиенти. Създаваме съдържанието веднъж и го пригаждаме за всяка мрежа, затова всяка следваща платформа излиза по-евтино.</p>
+      </div>
+      <div class="plat-grid">
+        <article class="plat">
+          <span class="plat-badge" style="background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF)" aria-hidden="true">IG</span>
+          <h3>Instagram</h3>
+          <p class="plat-tag">За брандове, които продават с визия.</p>
+          <ul><li>12 поста: снимки и карусели</li><li>4 Reels</li><li>Сторита 3 пъти седмично</li><li>Отговори на коментари и съобщения</li></ul>
+          <p class="plat-price"><b>€250</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#1877F2" aria-hidden="true">f</span>
+          <h3>Facebook</h3>
+          <p class="plat-tag">За местни клиенти и общности.</p>
+          <ul><li>12 поста на месец</li><li>Поддръжка на страницата</li><li>Отговори на коментари и съобщения</li><li>Събития и оферти</li></ul>
+          <p class="plat-price"><b>€200</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#000000" aria-hidden="true">TT</span>
+          <h3>TikTok</h3>
+          <p class="plat-tag">За бърз достъп до нови хора.</p>
+          <ul><li>8 кратки видеа</li><li>Идея, сценарий и монтаж</li><li>Следене на трендове</li><li>Текстове и хаштагове</li></ul>
+          <p class="plat-price"><b>€350</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#FF0000" aria-hidden="true">▶</span>
+          <h3>YouTube</h3>
+          <p class="plat-tag">За съдържание, което работи с години.</p>
+          <ul><li>2 дълги видеа с монтаж</li><li>4 Shorts</li><li>Заглавия и описания за търсене</li><li>Корици (thumbnails)</li></ul>
+          <p class="plat-price"><b>€400</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#0A66C2" aria-hidden="true">in</span>
+          <h3>LinkedIn</h3>
+          <p class="plat-tag">За B2B услуги и личен бранд.</p>
+          <ul><li>8 поста на месец</li><li>1 статия</li><li>Фирмена страница или профил на собственика</li><li>B2B тон</li></ul>
+          <p class="plat-price"><b>€250</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#000000" aria-hidden="true">X</span>
+          <h3>X (Twitter)</h3>
+          <p class="plat-tag">За новини, мнения и бързи разговори.</p>
+          <ul><li>20 поста и нишки</li><li>Отговори и участие в разговори</li><li>Актуални теми</li></ul>
+          <p class="plat-price"><b>€150</b>/мес.</p>
+        </article>
+        <article class="plat">
+          <span class="plat-badge" style="background:#000000" aria-hidden="true">@</span>
+          <h3>Threads</h3>
+          <p class="plat-tag">За по-свободни разговори с аудиторията ви от Instagram.</p>
+          <ul><li>20 поста на месец</li><li>Отговори и участие в разговори</li><li>Съдържание, споделено с X</li></ul>
+          <p class="plat-price"><b>€120</b>/мес.</p>
+        </article>
+        <article class="plat plat-setup">
+          <span class="plat-badge" aria-hidden="true">+</span>
+          <h3>Настройка на профил</h3>
+          <p class="plat-tag">Завършен професионален профил от първия ден.</p>
+          <ul><li>Профилна снимка и корица</li><li>Описание, линкове и бутони за контакт</li><li>Акценти и закачени постове</li></ul>
+          <p class="plat-price"><b>€90</b> на платформа, еднократно</p>
+        </article>
+      </div>
+      <div class="plat-note">
+        <p><b>2 платформи: −10%.</b> <b>3 или повече платформи: −20%.</b> Цените са без ДДС и без рекламния бюджет.</p>
+        <a class="btn btn-primary" href="#pricing">Изчислете цената си</a>
       </div>
     </div>
   </section>
@@ -480,7 +577,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="sec-head">
         <p class="eyebrow">Цени</p>
         <h2>Сглобете си пакет и вижте цената веднага</h2>
-        <p>Отбележете какво ви трябва. При три или повече услуги получавате 10% отстъпка от месечните такси.</p>
+        <p>Отбележете какво ви трябва. Социални мрежи: −10% за 2 платформи, −20% за 3 или повече. При три или повече услуги: −10% от останалите месечни такси.</p>
       </div>
       <div class="calc">
         <div class="calc-opts" id="calcOpts">
@@ -488,20 +585,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <label class="opt"><input type="checkbox" id="o-shop" data-name="Online store" data-once="1290"><span><span class="opt-name">Онлайн магазин</span><br><span class="opt-desc">Продукти, плащане с карта, доставка с куриер</span></span><span class="opt-price">€1,290<small>еднократно</small></span></label>
           <label class="opt"><input type="checkbox" id="o-brand" data-name="Logo and branding" data-once="390"><span><span class="opt-name">Лого и брандинг</span><br><span class="opt-desc">Лого, палитра, шрифтове, кратко ръководство</span></span><span class="opt-price">€390<small>еднократно</small></span></label>
           <label class="opt"><input type="checkbox" id="o-ai" data-name="AI photos and video" data-once="150"><span><span class="opt-name">AI снимки и видео</span><br><span class="opt-desc">Продуктови визии или кратко AI видео</span></span><span class="opt-price">€150<small>еднократно</small></span></label>
-          <label class="opt"><input type="checkbox" id="o-social" data-name="Social media" data-month="350" checked=""><span><span class="opt-name">Социални мрежи</span><br><span class="opt-desc">Facebook + Instagram, 12 поста и сторита</span></span><span class="opt-price">€350<small>на месец</small></span></label>
+          <p class="calc-group">Социални мрежи · изберете платформи</p>
+          <div class="calc-social">
+            <label class="opt opt-s"><input type="checkbox" id="o-ig" data-name="Instagram" data-month="250" data-social="1" checked=""><span><span class="opt-name">Instagram</span><br><span class="opt-desc">Снимки, карусели, Reels и сторита</span></span><span class="opt-price">€250<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-fb" data-name="Facebook" data-month="200" data-social="1" checked=""><span><span class="opt-name">Facebook</span><br><span class="opt-desc">Постове, поддръжка на страницата, събития</span></span><span class="opt-price">€200<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-tt" data-name="TikTok" data-month="350" data-social="1"><span><span class="opt-name">TikTok</span><br><span class="opt-desc">8 кратки видеа със сценарий и монтаж</span></span><span class="opt-price">€350<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-yt" data-name="YouTube" data-month="400" data-social="1"><span><span class="opt-name">YouTube</span><br><span class="opt-desc">2 дълги видеа и 4 Shorts</span></span><span class="opt-price">€400<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-li" data-name="LinkedIn" data-month="250" data-social="1"><span><span class="opt-name">LinkedIn</span><br><span class="opt-desc">8 поста и 1 статия</span></span><span class="opt-price">€250<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-x" data-name="X (Twitter)" data-month="150" data-social="1"><span><span class="opt-name">X (Twitter)</span><br><span class="opt-desc">20 поста и нишки</span></span><span class="opt-price">€150<small>на месец</small></span></label>
+            <label class="opt opt-s"><input type="checkbox" id="o-th" data-name="Threads" data-month="120" data-social="1"><span><span class="opt-name">Threads</span><br><span class="opt-desc">20 поста, съдържание, споделено с X</span></span><span class="opt-price">€120<small>на месец</small></span></label>
+          </div>
+          <label class="opt"><input type="checkbox" id="o-setup" data-name="Profile setup" data-once="90" data-setup="1"><span><span class="opt-name">Настройка на профил</span><br><span class="opt-desc">Снимка, корица, описание и линкове за всяка избрана платформа</span></span><span class="opt-price">€90<small>на платформа, еднократно</small></span></label>
+          <p class="calc-group">Реклама, имейл и SEO</p>
           <label class="opt"><input type="checkbox" id="o-ads" data-name="Paid advertising" data-month="290"><span><span class="opt-name">Платена реклама</span><br><span class="opt-desc">Meta или Google Ads, без рекламния бюджет</span></span><span class="opt-price">€290<small>на месец</small></span></label>
           <label class="opt"><input type="checkbox" id="o-email" data-name="Email and SEO" data-month="190"><span><span class="opt-name">Имейл маркетинг и SEO</span><br><span class="opt-desc">2 бюлетина и SEO оптимизация всеки месец</span></span><span class="opt-price">€190<small>на месец</small></span></label>
         </div>
         <aside class="calc-sum" aria-live="polite">
           <p class="eyebrow">Вашият пакет</p>
           <div class="sum-line"><span>Еднократно</span><b id="sOnce">€490</b></div>
-          <div class="sum-line"><span>Месечно</span><b id="sMonth">€350</b></div>
-          <span class="discount" id="sDisc">−10% от месечните такси</span>
+          <div class="sum-line"><span>Месечно</span><b id="sMonth">€405</b></div>
+          <span class="discount on" id="sDiscSocial">−10% на социалните мрежи (2 платформи)</span>
+          <span class="discount" id="sDiscPkg">−10% от останалите месечни такси</span>
           <div>
             <p class="sum-note">Първи месец общо</p>
-            <p class="sum-big" id="sTotal">€840 <small>без ДДС</small></p>
+            <p class="sum-big" id="sTotal">€895 <small>без ДДС</small></p>
           </div>
-          <p class="sum-note" id="sPick">Избрано: Сайт-визитка, Социални мрежи</p>
+          <p class="sum-note" id="sPick">Избрано: Сайт-визитка, Instagram, Facebook</p>
           <a class="btn btn-primary" href="#contact" id="sCta">Поискай оферта за този пакет</a>
           <p class="sum-note">Цените са ориентировъчни. Точната оферта получавате след кратък разговор.</p>
         </aside>
@@ -615,7 +724,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <span>Уеб дизайн и дигитален маркетинг в България</span>
     </div>
     <nav class="foot-nav" aria-label="Навигация в долната част">
-      <a href="#services">Услуги</a><a href="#approach">Как мислим</a><a href="#pricing">Цени</a><a href="#process">Как работим</a><a href="#faq">Въпроси</a><a href="#contact">Контакт</a>
+      <a href="#services">Услуги</a><a href="#social">Социални мрежи</a><a href="#approach">Как мислим</a><a href="#pricing">Цени</a><a href="#process">Как работим</a><a href="#faq">Въпроси</a><a href="#contact">Контакт</a>
     </nav>
   </div>
 </footer>
@@ -627,6 +736,72 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "For brands that sell with visuals.":"За брандове, които продават с визия.",
+    "12 posts: photos and carousels":"12 поста: снимки и карусели",
+    "4 Reels":"4 Reels",
+    "Stories 3 times a week":"Сторита 3 пъти седмично",
+    "Replies to comments and DMs":"Отговори на коментари и съобщения",
+    "Photos, carousels, Reels and stories":"Снимки, карусели, Reels и сторита",
+    "For local customers and communities.":"За местни клиенти и общности.",
+    "12 posts a month":"12 поста на месец",
+    "Page management":"Поддръжка на страницата",
+    "Replies to comments and messages":"Отговори на коментари и съобщения",
+    "Events and offers":"Събития и оферти",
+    "Posts, page management, events":"Постове, поддръжка на страницата, събития",
+    "For reaching new people fast.":"За бърз достъп до нови хора.",
+    "8 short videos":"8 кратки видеа",
+    "Idea, script and editing":"Идея, сценарий и монтаж",
+    "Trend tracking":"Следене на трендове",
+    "Captions and hashtags":"Текстове и хаштагове",
+    "8 short videos with script and editing":"8 кратки видеа със сценарий и монтаж",
+    "For content that keeps working for years.":"За съдържание, което работи с години.",
+    "2 long videos, edited":"2 дълги видеа с монтаж",
+    "4 Shorts":"4 Shorts",
+    "Titles and descriptions for search":"Заглавия и описания за търсене",
+    "Thumbnails":"Корици (thumbnails)",
+    "2 long videos and 4 Shorts":"2 дълги видеа и 4 Shorts",
+    "For B2B services and personal brands.":"За B2B услуги и личен бранд.",
+    "8 posts a month":"8 поста на месец",
+    "1 article":"1 статия",
+    "Company page or founder profile":"Фирмена страница или профил на собственика",
+    "B2B tone of voice":"B2B тон",
+    "8 posts and 1 article":"8 поста и 1 статия",
+    "For news, opinions and quick conversations.":"За новини, мнения и бързи разговори.",
+    "20 posts and threads":"20 поста и нишки",
+    "Replies and conversations":"Отговори и участие в разговори",
+    "Trending topics":"Актуални теми",
+    "For relaxed conversations with your Instagram audience.":"За по-свободни разговори с аудиторията ви от Instagram.",
+    "20 posts a month":"20 поста на месец",
+    "Content shared with X":"Съдържание, споделено с X",
+    "20 posts, content shared with X":"20 поста, съдържание, споделено с X",
+    "Profile photo and cover":"Профилна снимка и корица",
+    "Bio, links and contact buttons":"Описание, линкове и бутони за контакт",
+    "Highlights and pinned posts":"Акценти и закачени постове",
+    "Profile setup":"Настройка на профил",
+    "A complete, professional profile from day one.":"Завършен професионален профил от първия ден.",
+    "per platform, one-off":"на платформа, еднократно",
+    "/mo":"/мес.",
+    "Every platform, managed for you":"Всяка платформа, поддържана от нас",
+    "Choose the platforms where your customers spend their time. We create the content once and adapt it for each one, so every extra platform costs less.":"Изберете мрежите, в които са вашите клиенти. Създаваме съдържанието веднъж и го пригаждаме за всяка мрежа, затова всяка следваща платформа излиза по-евтино.",
+    "2 platforms: −10%.":"2 платформи: −10%.",
+    "3 or more platforms: −20%.":"3 или повече платформи: −20%.",
+    "Prices exclude VAT and the ad budget.":"Цените са без ДДС и без рекламния бюджет.",
+    "Calculate your price":"Изчислете цената си",
+    "Content and community management for every major platform. Pick only the ones your customers use.":"Съдържание и комуникация във всички големи мрежи. Избирате само тези, които ползват вашите клиенти.",
+    "LinkedIn, X and Threads":"LinkedIn, X и Threads",
+    "Profile setup and optimisation":"Настройка и оптимизация на профили",
+    "per platform":"на платформа",
+    "per platform ·":"на платформа ·",
+    "See all platforms":"Вижте всички платформи",
+    "€120/mo":"€120/мес.",
+    "Social media · pick your platforms":"Социални мрежи · изберете платформи",
+    "Photo, cover, bio and links for each selected platform":"Снимка, корица, описание и линкове за всяка избрана платформа",
+    "Ads, email and SEO":"Реклама, имейл и SEO",
+    "Tick what you need. Social media: −10% for 2 platforms, −20% for 3 or more. Three or more services: −10% on the other monthly fees.":"Отбележете какво ви трябва. Социални мрежи: −10% за 2 платформи, −20% за 3 или повече. При три или повече услуги: −10% от останалите месечни такси.",
+    "−10% on social media":"−10% на социалните мрежи",
+    "−20% on social media":"−20% на социалните мрежи",
+    "−10% on other monthly fees":"−10% от останалите месечни такси",
+    "platforms":"платформи",
     "Send me occasional marketing tips and offers by email. You can unsubscribe at any time.":"Изпращайте ми полезни маркетинг съвети и оферти по имейл. Мога да се отпиша по всяко време.",
     "Leave this field empty":"Оставете това поле празно",
     "Sending…":"Изпращане…",
@@ -737,7 +912,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     'Email marketing and SEO':'Имейл маркетинг и SEO','Newsletters and automations that bring customers back, plus better rankings on Google.':'Бюлетини и автоматизации, които връщат клиентите, плюс по-добро класиране в Google.',
     'Newsletters and automations':'Бюлетини и автоматизации','SEO audit and optimisation':'SEO одит и оптимизация','Google Business Profile':'Google Business профил','€190/mo':'€190/мес.',
     'Build your package and see the price instantly':'Сглобете си пакет и вижте цената веднага',
-    'Tick what you need. Choose three or more services and get 10% off the monthly fees.':'Отбележете какво ви трябва. При три или повече услуги получавате 10% отстъпка от месечните такси.',
+    
     'Up to 5 pages, contact form, basic SEO':'До 5 страници, контактна форма, основно SEO','one-off':'еднократно','One-off':'Еднократно','per month':'на месец',
     'Products, card payments, courier delivery':'Продукти, плащане с карта, доставка с куриер','Logo and branding':'Лого и брандинг',
     'Logo, colour palette, fonts, short brand guide':'Лого, палитра, шрифтове, кратко ръководство','Facebook + Instagram, 12 posts plus stories':'Facebook + Instagram, 12 поста и сторита',
@@ -796,7 +971,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   function applyLang(){
     document.documentElement.lang = lang;
     if(STATIC){ update(); return; }
-    const skip = new Set(['sOnce','sMonth','sTotal','sPick','formMsg']);
+    const skip = new Set(['sOnce','sMonth','sTotal','sPick','formMsg','sDiscSocial','sDiscPkg']);
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n=>{
       for(let p=n.parentElement;p;p=p.parentElement){ if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||skip.has(p.id)) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_ACCEPT; }});
@@ -814,14 +989,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const el = id => document.getElementById(id);
   let summary = '';
   function update(){
-    let once=0, month=0; const picked=[];
-    opts.forEach(o=>{ if(!o.checked) return; picked.push(T(o.dataset.name));
-      once += +(o.dataset.once||0); month += +(o.dataset.month||0); });
-    const disc = picked.length>=3 && month>0;
-    if(disc) month = Math.round(month*0.9);
+    // Social platforms get a volume discount; the package discount covers the other monthly fees.
+    let once=0, social=0, other=0, platforms=0, services=0, setup=false; const picked=[];
+    opts.forEach(o=>{ if(!o.checked) return;
+      if(o.dataset.social){ social += +o.dataset.month; platforms++; picked.push(T(o.dataset.name)); return; }
+      if(o.dataset.setup){ setup = true; return; }
+      picked.push(T(o.dataset.name)); services++;
+      once += +(o.dataset.once||0); other += +(o.dataset.month||0); });
+    if(setup && platforms){ once += 90*platforms; picked.push(T('Profile setup')+' ×'+platforms); }
+    if(platforms) services++;
+    const socialRate = platforms>=3 ? 0.2 : platforms===2 ? 0.1 : 0;
+    const pkg = services>=3 && other>0;
+    const month = Math.round(social*(1-socialRate)) + Math.round(other*(pkg?0.9:1));
     el('sOnce').textContent = fmt(once);
     el('sMonth').textContent = fmt(month);
-    el('sDisc').classList.toggle('on', disc);
+    el('sDiscSocial').textContent = socialRate ? T(socialRate===0.2 ? '−20% on social media' : '−10% on social media')+' ('+platforms+' '+T('platforms')+')' : '';
+    el('sDiscSocial').classList.toggle('on', !!socialRate);
+    el('sDiscPkg').textContent = T('−10% on other monthly fees');
+    el('sDiscPkg').classList.toggle('on', pkg);
     el('sTotal').innerHTML = fmt(once+month) + ' <small>'+T('excl. VAT')+'</small>';
     el('sPick').textContent = picked.length ? T('Selected: ') + picked.join(', ') : T('Select at least one service');
     summary = picked.length ? `${T('Package')}: ${picked.join(', ')} (${T('one-off')} ${fmt(once)}, ${T('monthly')} ${fmt(month)})` : '';
