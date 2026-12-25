@@ -64,7 +64,7 @@ const OG_HTML = `<html><head><link rel="stylesheet" href="https://fonts.googleap
         const monthly = !!i.dataset.month;
         return {
           '@type': 'Offer', priceCurrency: 'EUR',
-          price: i.dataset.once || i.dataset.month,
+          price: i.dataset.once || i.dataset.month || i.dataset.year,
           itemOffered: { '@type': 'Service', name: o.querySelector('.opt-name').textContent.trim(), description: o.querySelector('.opt-desc').textContent.trim() },
           ...(monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: i.dataset.month, priceCurrency: 'EUR', unitCode: 'MON' } } : {}),
         };

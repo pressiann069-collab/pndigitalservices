@@ -158,6 +158,11 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .flag-facts li::before{content:"✓ ";color:var(--signal);font-weight:700}
 .flag-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:14px;border-top:1px dashed var(--band-line)}
 .flag-price span{color:var(--band-muted)}
+.plan-toggle{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1.5px solid var(--band-line);border-radius:999px;justify-self:start;max-width:100%}
+.plan-toggle button{font:600 .88rem/1 var(--f-body);color:var(--band-muted);background:transparent;border:0;border-radius:999px;padding:.7em 1em;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.plan-toggle button[aria-checked="true"]{background:var(--band-ink);color:var(--band)}
+.plan-best{font:600 .62rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--signal);color:#121418;padding:.35em .55em;border-radius:999px}
+.fp-vat{margin-top:-2px}
 .flag-price b{font:800 clamp(2rem,4vw,2.8rem)/1 var(--f-display);letter-spacing:-.03em}
 .flag-price small{flex-basis:100%;font-family:var(--f-mono);font-size:.78rem;color:var(--band-muted)}
 .flagship .btn-primary{justify-self:start;background:var(--accent);color:#fff}
@@ -347,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <aside class="hero-side" aria-label="At a glance">
         <div class="ticker">
           <div class="ticker-row"><span>First website draft</span><b>within 10 working days</b></div>
-          <div class="ticker-row"><span>Contracts</span><b>No yearly lock-in</b></div>
+          <div class="ticker-row"><span>Single services</span><b>No yearly lock-in</b></div>
           <div class="ticker-row"><span>Ownership</span><b>100% yours</b></div>
           <div class="ticker-row"><span>Response time</span><b>Within 1 working day</b></div>
         </div>
@@ -373,10 +378,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <p class="flag-lead">Every part of your marketing, built together and connected into one system: strategy, brand, website, ads, SEO, social media, email and tracking. Every enquiry is captured, followed up and measured automatically.</p>
           <ul class="flag-facts">
             <li>Delivery in 4–6 weeks</li>
-            <li>30 days of support after launch</li>
+            <li>Your website, accounts and data stay yours</li>
             <li>One person leads the whole project</li>
           </ul>
-          <div class="flag-price"><span>from</span> <b>€5,999</b><small>one-off, excl. VAT and ad budget</small></div>
+          <div class="plan-toggle" role="radiogroup" aria-label="Payment plan">
+            <button type="button" role="radio" aria-checked="false" data-plan="monthly">Monthly</button>
+            <button type="button" role="radio" aria-checked="true" data-plan="yearly">Yearly<span class="plan-best">Best value</span></button>
+            <button type="button" role="radio" aria-checked="false" data-plan="once">One-off</button>
+          </div>
+          <div class="flag-price" id="flagPrice" aria-live="polite"><b id="fpAmount">€11,900</b><span id="fpUnit">/year</span><small id="fpNote">Build + 12 months of management. You save €2,380 compared with monthly.</small><small class="fp-vat">Excl. VAT and ad budget.</small></div>
           <a class="btn btn-primary" href="#contact" id="flagCta">Book a free strategy call</a>
         </div>
         <div class="flag-mods">
@@ -619,7 +629,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
       <div class="calc">
         <div class="calc-opts" id="calcOpts">
-          <label class="opt opt-system"><input type="checkbox" id="o-system" data-name="Complete Business System" data-once="5999"><span><span class="opt-name">Complete Business System</span><br><span class="opt-desc">Everything in one connected system: strategy, brand, website, ads, SEO, social media, email and CRM. Replaces the options below.</span></span><span class="opt-price">€5,999<small>one-off · starting price</small></span></label>
+          <p class="calc-group">Complete Business System · choose how to pay</p>
+          <label class="opt opt-system"><input type="checkbox" id="o-sys-y" data-name="Complete Business System, yearly" data-year="11900" data-system="1"><span><span class="opt-name">Yearly <span class="plan-best">Best value</span></span><br><span class="opt-desc">Build + 12 months of management, paid once a year</span></span><span class="opt-price">€11,900<small>per year</small></span></label>
+          <label class="opt opt-system"><input type="checkbox" id="o-sys-m" data-name="Complete Business System, monthly" data-month="1190" data-system="1"><span><span class="opt-name">Monthly</span><br><span class="opt-desc">Build + management, minimum 12 months</span></span><span class="opt-price">€1,190<small>per month</small></span></label>
+          <label class="opt opt-system"><input type="checkbox" id="o-sys-o" data-name="Complete Business System, one-off" data-once="7999" data-system="1"><span><span class="opt-name">One-off build</span><br><span class="opt-desc">Build only, with 30 days of support</span></span><span class="opt-price">€7,999<small>one-off</small></span></label>
           <p class="calc-group">Or build your own package</p>
           <label class="opt"><input type="checkbox" id="o-site" data-name="Business website" data-once="490" checked><span><span class="opt-name">Business website</span><br><span class="opt-desc">Up to 5 pages, contact form, basic SEO</span></span><span class="opt-price">€490<small>one-off</small></span></label>
           <label class="opt"><input type="checkbox" id="o-shop" data-name="Online store" data-once="1290"><span><span class="opt-name">Online store</span><br><span class="opt-desc">Products, card payments, courier delivery</span></span><span class="opt-price">€1,290<small>one-off</small></span></label>
@@ -644,10 +657,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <p class="eyebrow">Your package</p>
           <div class="sum-line"><span>One-off</span><b id="sOnce">€490</b></div>
           <div class="sum-line"><span>Monthly</span><b id="sMonth">€350</b></div>
+          <div class="sum-line" id="sYearRow" hidden><span>Yearly</span><b id="sYear">€0</b></div>
           <span class="discount" id="sDiscSocial"></span>
           <span class="discount" id="sDiscPkg"></span>
           <div>
-            <p class="sum-note">First month total</p>
+            <p class="sum-note">First payment</p>
             <p class="sum-big" id="sTotal">€840 <small>excl. VAT</small></p>
           </div>
           <p class="sum-note" id="sPick">Selected: Business website, Social media</p>
@@ -692,7 +706,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="why-list">
         <div class="why-item"><b>One contact</b><p>You talk to one person about everything: website, ads and posts. No bouncing between agencies.</p></div>
         <div class="why-item"><b>Fixed prices</b><p>You know the price before we start. If anything changes, we ask you first.</p></div>
-        <div class="why-item"><b>No yearly contract</b><p>Monthly services can be cancelled with 30 days' notice.</p></div>
+        <div class="why-item"><b>Clear terms</b><p>Single monthly services can be cancelled with 30 days' notice. The Complete Business System has a 12-month minimum.</p></div>
         <div class="why-item"><b>You own it</b><p>Your domain, website, ad accounts and files stay fully yours.</p></div>
       </div>
     </div>
@@ -710,6 +724,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <details><summary>Is the ad budget included in the price?</summary><p>No. Our fee covers setup and management. You pay the ad budget directly to Meta or Google and decide how much it is. We recommend at least €150 per month to start.</p></details>
         <details><summary>I don't have texts or photos. Is that a problem?</summary><p>Not at all. We can write the copy for you and create visuals with AI, or arrange a photo shoot.</p></details>
         <details><summary>How does payment work?</summary><p>For one-off projects: 50% upfront and 50% on delivery. Monthly services are paid at the start of each month. We issue an invoice.</p></details>
+        <details><summary>How do I pay for the Complete Business System?</summary><p>There are three options. Yearly: €11,900 for the build and 12 months of management, which is the best value. Monthly: €1,190 a month with a 12-month minimum. One-off: €7,999 for the build only, with 30 days of support. The ad budget is paid separately to Google and Meta.</p></details>
         <details><summary>Can I edit the website myself?</summary><p>Yes. You get access to an admin panel and a short video guide on changing texts, photos and products.</p></details>
       </div>
     </div>
@@ -776,6 +791,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "Your website, accounts and data stay yours":"Сайтът, профилите и данните остават ваши",
+    "Payment plan":"Начин на плащане",
+    "Monthly":"Месечно",
+    "Yearly":"Годишно",
+    "Best value":"Най-изгодно",
+    "One-off":"Еднократно",
+    "Excl. VAT and ad budget.":"Без ДДС и рекламен бюджет.",
+    "/year":"/година",
+    "/month":"/месец",
+    "one-off":"еднократно",
+    "Build + 12 months of management. You save €2,380 compared with monthly.":"Изграждане + 12 месеца управление. Спестявате €2,380 спрямо месечното плащане.",
+    "Build + monthly management. Minimum 12 months.":"Изграждане + управление всеки месец. Минимум 12 месеца.",
+    "Build only, with 30 days of support. Monthly management is not included.":"Само изграждане, с 30 дни поддръжка. Управлението всеки месец не е включено.",
+    "Complete Business System, yearly":"Цялостна бизнес система, годишно",
+    "Complete Business System, monthly":"Цялостна бизнес система, месечно",
+    "Complete Business System, one-off":"Цялостна бизнес система, еднократно",
+    "Complete Business System · choose how to pay":"Цялостна бизнес система · изберете как да платите",
+    "Build + 12 months of management, paid once a year":"Изграждане + 12 месеца управление, плащане веднъж годишно",
+    "per year":"на година",
+    "Build + management, minimum 12 months":"Изграждане + управление, минимум 12 месеца",
+    "One-off build":"Еднократно изграждане",
+    "Build only, with 30 days of support":"Само изграждане, с 30 дни поддръжка",
+    "First payment":"Първо плащане",
+    "yearly":"годишно",
+    "Clear terms":"Ясни условия",
+    "Single monthly services can be cancelled with 30 days' notice. The Complete Business System has a 12-month minimum.":"Отделните месечни услуги се прекратяват с 30 дни предизвестие. Цялостната бизнес система е с минимален срок от 12 месеца.",
+    "Single services":"Отделни услуги",
+    "How do I pay for the Complete Business System?":"Как се плаща Цялостната бизнес система?",
+    "There are three options. Yearly: €11,900 for the build and 12 months of management, which is the best value. Monthly: €1,190 a month with a 12-month minimum. One-off: €7,999 for the build only, with 30 days of support. The ad budget is paid separately to Google and Meta.":"Има три варианта. Годишно: €11,900 за изграждане и 12 месеца управление, което е най-изгодно. Месечно: €1,190 на месец с минимален срок от 12 месеца. Еднократно: €7,999 само за изграждане, с 30 дни поддръжка. Рекламният бюджет се плаща отделно на Google и Meta.",
     "Everything in one connected system: strategy, brand, website, ads, SEO, social media, email and CRM. Replaces the options below.":"Всичко в една свързана система: стратегия, бранд, сайт, реклами, SEO, социални мрежи, имейл и CRM. Заменя опциите по-долу.",
     "one-off · starting price":"еднократно · начална цена",
     "Or build your own package":"Или сглобете свой пакет",
@@ -1040,7 +1084,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   function applyLang(){
     document.documentElement.lang = lang;
     if(STATIC){ update(); return; }
-    const skip = new Set(['sOnce','sMonth','sTotal','sPick','formMsg','sDiscSocial','sDiscPkg']);
+    const skip = new Set(['sOnce','sMonth','sYear','sTotal','sPick','formMsg','sDiscSocial','sDiscPkg','fpAmount','fpUnit','fpNote']);
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n=>{
       for(let p=n.parentElement;p;p=p.parentElement){ if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||skip.has(p.id)) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_ACCEPT; }});
@@ -1059,12 +1103,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   let summary = '';
   function update(){
     // Social platforms get a volume discount; the package discount covers the other monthly fees.
-    let once=0, social=0, other=0, platforms=0, services=0, setup=false; const picked=[];
+    let once=0, year=0, social=0, other=0, platforms=0, services=0, setup=false; const picked=[];
     opts.forEach(o=>{ if(!o.checked) return;
       if(o.dataset.social){ social += +o.dataset.month; platforms++; picked.push(T(o.dataset.name)); return; }
       if(o.dataset.setup){ setup = true; return; }
       picked.push(T(o.dataset.name)); services++;
-      once += +(o.dataset.once||0); other += +(o.dataset.month||0); });
+      once += +(o.dataset.once||0); year += +(o.dataset.year||0); other += +(o.dataset.month||0); });
     if(setup && platforms){ once += 90*platforms; picked.push(T('Profile setup')+' ×'+platforms); }
     if(platforms) services++;
     const socialRate = platforms>=3 ? 0.2 : platforms===2 ? 0.1 : 0;
@@ -1072,21 +1116,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     const month = Math.round(social*(1-socialRate)) + Math.round(other*(pkg?0.9:1));
     el('sOnce').textContent = fmt(once);
     el('sMonth').textContent = fmt(month);
+    el('sYear').textContent = fmt(year); el('sYearRow').hidden = !year;
     el('sDiscSocial').textContent = socialRate ? T(socialRate===0.2 ? '−20% on social media' : '−10% on social media')+' ('+platforms+' '+T('platforms')+')' : '';
     el('sDiscSocial').classList.toggle('on', !!socialRate);
     el('sDiscPkg').textContent = T('−10% on other monthly fees');
     el('sDiscPkg').classList.toggle('on', pkg);
-    el('sTotal').innerHTML = fmt(once+month) + ' <small>'+T('excl. VAT')+'</small>';
+    el('sTotal').innerHTML = fmt(once+month+year) + ' <small>'+T('excl. VAT')+'</small>';
     el('sPick').textContent = picked.length ? T('Selected: ') + picked.join(', ') : T('Select at least one service');
-    summary = picked.length ? `${T('Package')}: ${picked.join(', ')} (${T('one-off')} ${fmt(once)}, ${T('monthly')} ${fmt(month)})` : '';
+    summary = picked.length ? `${T('Package')}: ${picked.join(', ')} (${T('one-off')} ${fmt(once)}, ${T('monthly')} ${fmt(month)}${year ? ', '+T('yearly')+' '+fmt(year) : ''})` : '';
+    renderPlan();
   }
   // A business website and an online store are alternatives: picking one clears the other.
   const EXCLUSIVE = {'o-site':'o-shop','o-shop':'o-site'};
   opts.forEach(o=>o.addEventListener('change',()=>{
     if(o.checked && EXCLUSIVE[o.id]) el(EXCLUSIVE[o.id]).checked = false;
     // The Complete Business System already includes everything else.
-    if(o.checked && o.id==='o-system') opts.forEach(x=>{ if(x!==o) x.checked = false; });
-    else if(o.checked) el('o-system').checked = false;
+    if(o.checked && o.dataset.system) opts.forEach(x=>{ if(x!==o) x.checked = false; });
+    else if(o.checked) opts.forEach(x=>{ if(x.dataset.system) x.checked = false; });
     update();
   }));
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -1094,7 +1140,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   lang = STATIC ? document.documentElement.lang : (saved || ((navigator.language||'').toLowerCase().startsWith('bg') ? 'bg' : 'en'));
   applyLang();
 
-  el('flagCta').addEventListener('click',()=>{ el('f-service').selectedIndex = 0; });
+  // Payment plans for the Complete Business System card.
+  var PLANS = {
+    yearly:  {amount:'€11,900', unit:'/year',  note:'Build + 12 months of management. You save €2,380 compared with monthly.', name:'Complete Business System, yearly'},
+    monthly: {amount:'€1,190',  unit:'/month', note:'Build + monthly management. Minimum 12 months.', name:'Complete Business System, monthly'},
+    once:    {amount:'€7,999',  unit:'one-off', note:'Build only, with 30 days of support. Monthly management is not included.', name:'Complete Business System, one-off'}
+  };
+  var plan = 'yearly';
+  function renderPlan(){
+    if(!PLANS) return; // update() can run before the plans are defined
+    const pl = PLANS[plan];
+    el('fpAmount').textContent = pl.amount;
+    el('fpUnit').textContent = (plan==='once' ? ' ' : '') + T(pl.unit);
+    el('fpNote').textContent = T(pl.note);
+    document.querySelectorAll('.plan-toggle button').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.plan===plan)));
+  }
+  document.querySelectorAll('.plan-toggle button').forEach(b=>b.addEventListener('click',()=>{ plan = b.dataset.plan; renderPlan(); }));
+  renderPlan();
+  el('flagCta').addEventListener('click',()=>{
+    el('f-service').selectedIndex = 0;
+    const msg = el('f-msg'), line = `${T('Package')}: ${T(PLANS[plan].name)} (${PLANS[plan].amount}${plan==='once' ? ' '+T('one-off') : T(PLANS[plan].unit)})`;
+    const pkgLine = /^(Package|Пакет):[^\n]*/;
+    if(pkgLine.test(msg.value)) msg.value = msg.value.replace(pkgLine, line);
+    else msg.value = line + (msg.value ? '\n\n'+msg.value : '\n\n');
+  });
   el('sCta').addEventListener('click',()=>{
     const sel = el('f-service'); sel.selectedIndex = 1;
     const msg = el('f-msg');
