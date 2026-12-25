@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нуждае се от екип</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{font-family:'Unbounded','Arial Black',sans-serif;letter-spacing:-.02em;text-wrap:balance}
+a{color:#121418}a:hover{color:#2340e0}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb21e;outline-offset:3px}
+summary{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: 'Manrope', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #121418; background: #ffffff">
+
+<div style="background: #2340e0; color: #ffffff">
+<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px"><span aria-hidden="true" style="display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #121418; color: #f2f3ef; font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 800; font-size: 14px">PN</span><span>PN Digital Services</span></div>
+<nav aria-label="Основна навигация" style="display: flex; align-items: center; gap: 20px">
+<a href="English.dc.html" lang="en" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; font-weight: 700; text-decoration: none">English</a>
+<a href="#book" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; font-weight: 700; text-underline-offset: 4px">Запази консултация</a>
+</nav>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.5vw, 45px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Бизнесът ти не се нуждае от поредния AI промпт.<br>Нуждае се от&nbsp;екип.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 32em; font-weight: 500">Поемаме цялото ти онлайн присъствие: стратегията, съдържанието и разпознаваемостта, която носи клиенти. Ти се връщаш към работата, заради която започна.</p>
+<a href="{{bookUrl}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 14px 30px; background: #ffffff; color: #121418; font-size: 18px; line-height: 1.25; font-weight: 700; text-align: center; text-decoration: none; border-radius: 999px">Запази безплатна 20&#8209;минутна консултация</a>
+</div>
+<div style="flex: 1 1 420px; background: #121418; color: #ffffff; border-radius: 14px; padding: 28px 28px 24px; box-shadow: 0 0 0 6px #2340e0, 0 0 0 9px #ffffff">
+<h2 style="margin: 0 0 14px; font-size: 21px; line-height: 1.25; font-weight: 800">{{boardTitle}}</h2>
+<sc-for list="{{roles}}" as="role" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #4a4f58; padding: 9px 0">
+<span style="font-size: 17px">{{role.name}}</span>
+<span style="background: {{tag}}; color: #121418; font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 700; font-size: 15px; line-height: 1; padding: 9px 12px; border-radius: 4px; white-space: nowrap">{{who}}</span>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 3px solid #ffffff; padding: 12px 0 18px">
+<span style="font-size: 17px; font-weight: 700">Собственик на бизнеса</span>
+<span style="background: #ffffff; color: #121418; font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 700; font-size: 15px; line-height: 1; padding: 9px 12px; border-radius: 4px">Ти</span>
+</div>
+<button type="button" onClick="{{flip}}" style="width: 100%; min-height: 52px; font: inherit; font-weight: 700; color: #ffffff; background: transparent; border: 2px solid #ffffff; border-radius: 999px; cursor: pointer">{{flipLabel}}</button>
+</div>
+</section>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 24px">
+<h2 style="margin: 0 0 48px; font-size: clamp(27px, 3.2vw, 40px); line-height: 1.15; font-weight: 800; max-width: 24em">Направи всичко, което ти казаха.<br>И пак никой не те познава онлайн.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px">
+<div style="border-top: 4px solid #121418; padding-top: 20px">
+<h3 style="margin: 0 0 10px; font-size: 21px; line-height: 1.25; font-weight: 800">Купи курс за Instagram</h3>
+<p style="margin: 0">Показа ти как се прави. Само че не ти даде и часовете, в които да го правиш. Последният модул още те чака.</p>
+</div>
+<div style="border-top: 4px solid #121418; padding-top: 20px">
+<h3 style="margin: 0 0 10px; font-size: 21px; line-height: 1.25; font-weight: 800">Плати на ментор</h3>
+<p style="margin: 0">„Просто пускай по 3 видеа на ден.“ Кой ще ги измисли, снима и монтира, докато ти си при клиент? Това го пропусна.</p>
+</div>
+<div style="border-top: 4px solid #121418; padding-top: 20px">
+<h3 style="margin: 0 0 10px; font-size: 21px; line-height: 1.25; font-weight: 800">Накара ChatGPT да пише</h3>
+<p style="margin: 0">Текстът излиза за секунди. После някой трябва да го поправи, да му намери кадър, да го качи и да отговори на коментарите. Познай кой.</p>
+</div>
+</div>
+<p style="margin: 56px 0 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; font-weight: 700; max-width: 28em">Не си мързелив и не си „зле с технологиите“. Всяко от тези решения просто ти върна още работа.</p>
+</section>
+
+<section style="background: #121418; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px 72px">
+<div style="flex: 1 1 420px">
+<h2 style="margin: 0 0 24px; font-size: clamp(27px, 3.2vw, 40px); line-height: 1.15; font-weight: 800">„Направи си сам“ маркетингът е задънена улица.</h2>
+<p style="margin: 0 0 18px; max-width: 34em">Имаш бизнес за управляване. Маркетингът получава каквото е останало от деня, а то обикновено е нищо.</p>
+<p style="margin: 0; max-width: 34em">Докато сглобяваш алгоритъма между две срещи, конкурентите ти изграждат разпознаваем бранд. Невинаги са по-добри от теб. Просто клиентът се сеща първо за тях.</p>
+</div>
+<div style="flex: 1 1 420px">
+<h3 style="margin: 0 0 12px; font-size: 20px; line-height: 1.25; font-weight: 800">Познат ли ти е този ден?</h3>
+<div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 16px">
+<strong style="border-top: 1px solid #4a4f58; padding: 13px 0">08:30</strong><span style="border-top: 1px solid #4a4f58; padding: 13px 0">„Днес задължително пускам нещо.“</span>
+<strong style="border-top: 1px solid #4a4f58; padding: 13px 0">11:00</strong><span style="border-top: 1px solid #4a4f58; padding: 13px 0">Среща. После клиент. После доставчик.</span>
+<strong style="border-top: 1px solid #4a4f58; padding: 13px 0">15:40</strong><span style="border-top: 1px solid #4a4f58; padding: 13px 0">Снимаш видео в колата. Не ти харесва.</span>
+<strong style="border-top: 1px solid #4a4f58; padding: 13px 0">22:50</strong><span style="border-top: 1px solid #4a4f58; padding: 13px 0">Монтираш на телефона, докато всички спят.</span>
+<strong style="border-top: 1px solid #4a4f58; padding: 13px 0; color: #ffb21e">23:30</strong><span style="border-top: 1px solid #4a4f58; padding: 13px 0; color: #ffb21e; font-weight: 700">„Утре ще го кача.“</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #e3e7fd">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px">
+<h2 style="margin: 0 0 16px; font-size: clamp(27px, 3.2vw, 40px); line-height: 1.15; font-weight: 800">Време е да предадеш щафетата.</h2>
+<p style="margin: 0 0 48px; font-size: 19px; line-height: 1.5; max-width: 34em">Няма да ти дадем нов инструмент за учене. Ще свършим работата вместо теб.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 2 1 480px; background: #ffffff; border-radius: 14px; padding: 36px">
+<h3 style="margin: 0 0 20px; font-size: 23px; line-height: 1.2; font-weight: 800">Ние поемаме</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px 36px">
+<div><strong style="font-size: 18px">Стратегията</strong><br>Какво казваш, на кого и защо да избере точно теб.</div>
+<div><strong style="font-size: 18px">Съдържанието</strong><br>Идеи, сценарии и текстове, които звучат като теб.</div>
+<div><strong style="font-size: 18px">Видеото и дизайна</strong><br>Монтаж и визия, по които те разпознават.</div>
+<div><strong style="font-size: 18px">Публикуването</strong><br>Редовно присъствие, дори когато седмицата ти е луда.</div>
+</div>
+</div>
+<div style="flex: 1 1 300px; background: #121418; color: #ffffff; border-radius: 14px; padding: 36px">
+<h3 style="margin: 0 0 20px; font-size: 23px; line-height: 1.2; font-weight: 800">При теб остава</h3>
+<p style="margin: 0 0 16px">Да ни разкажеш за бизнеса си. Никой не го познава по-добре.</p>
+<p style="margin: 0 0 16px">Да кажеш „да“ или „не“, преди нещо да излезе.</p>
+<p style="margin: 0">Да поемеш новите клиенти.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 64px 72px">
+<div style="flex: 1 1 440px">
+<h2 style="margin: 0 0 32px; font-size: clamp(25px, 2.6vw, 32px); line-height: 1.15; font-weight: 800">Какво се случва в тези 20 минути</h2>
+<ol style="margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 22px">
+<li style="padding-left: 8px"><strong style="font-size: 18px">Ти разказваш.</strong><br>Какъв е бизнесът ти, какво си пробвал и къде заседна.</li>
+<li style="padding-left: 8px"><strong style="font-size: 18px">Ние гледаме.</strong><br>Как изглеждаш онлайн през очите на човек, който те вижда за първи път.</li>
+<li style="padding-left: 8px"><strong style="font-size: 18px">Тръгваш си с посока.</strong><br>Какво да спреш, какво да започнеш и какво можем да поемем ние. После решаваш сам.</li>
+</ol>
+</div>
+<div style="flex: 1 1 440px">
+<h2 style="margin: 0 0 24px; font-size: clamp(25px, 2.6vw, 32px); line-height: 1.15; font-weight: 800">Вероятно се питаш</h2>
+<details open style="border-top: 2px solid #121418; padding: 16px 0"><summary style="font-weight: 700; font-size: 18px; min-height: 30px">Вече се парих. Защо сега да е различно?</summary><p style="margin: 8px 0 0">Досега си купувал знания и инструменти, а работата е оставала за теб. Тук предаваш самата работа. А дали си пасваме, ще разбереш, преди да си платил каквото и да е.</p></details>
+<details style="border-top: 2px solid #121418; padding: 16px 0"><summary style="font-weight: 700; font-size: 18px; min-height: 30px">Няма ли да звучи като всички останали?</summary><p style="margin: 8px 0 0">Затова започваме от твоята история, твоите клиенти и твоя начин на говорене. Нищо не излиза без одобрението ти.</p></details>
+<details style="border-top: 2px solid #121418; padding: 16px 0"><summary style="font-weight: 700; font-size: 18px; min-height: 30px">Трябва ли да разбирам от социални мрежи?</summary><p style="margin: 8px 0 0">Не. Трябва да разбираш от своя бизнес. За платформите мислим ние.</p></details>
+<details style="border-top: 2px solid #121418; border-bottom: 2px solid #121418; padding: 16px 0"><summary style="font-weight: 700; font-size: 18px; min-height: 30px">Консултацията задължава ли ме с нещо?</summary><p style="margin: 8px 0 0">Не. Безплатна е и след нея решението е изцяло твое.</p></details>
+</div>
+</section>
+
+<section id="book" style="background: #2340e0; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 440px">
+<h2 style="margin: 0 0 24px; font-size: clamp(30px, 3.7vw, 46px); line-height: 1.1; font-weight: 800">Уволни се от маркетинг отдела си.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; max-width: 30em">Запази 20 минути и виж как да излезеш от омагьосания кръг още този месец.</p>
+</div>
+<div style="flex: 1 1 400px; background: #ffffff; color: #121418; border-radius: 14px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.2; font-weight: 800">Избери час, който ти е удобен</h3>
+<ul style="margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px">
+<li>20 минути видео разговор в Google Meet</li>
+<li>Линкът идва автоматично с потвърждението</li>
+<li>Безплатно и без ангажимент</li>
+</ul>
+<a href="{{bookUrl}}" onClick="{{book}}" style="display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 14px 24px; background: #2340e0; color: #ffffff; font-size: 18px; line-height: 1.25; font-weight: 700; text-align: center; text-decoration: none; border-radius: 999px">Избери час в календара</a>
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-weight: 700">Тук ще се отвори Calendly. Линкът още не е добавен.</p></sc-if>
+<p style="margin: 0">Предпочиташ да звъннеш? <a href="tel:+359882738305" style="color: #121418; font-weight: 700; white-space: nowrap">+359 88 273 8305</a></p>
+<p style="margin: 0; font-size: 16px">Как пазим данните ти: <a href="Privacy.dc.html">политика за поверителност</a></p>
+</div>
+</div>
+</section>
+
+<footer style="background: #121418; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 17px">
+<strong>PN Digital Services</strong><a href="tel:+359882738305" style="color: #ffffff; font-weight: 700; white-space: nowrap">+359 88 273 8305</a><a href="mailto:pndigitalservices@gmail.com" style="color: #ffffff">pndigitalservices@gmail.com</a><a href="Privacy.dc.html" style="color: #ffffff">Политика за поверителност</a><button type="button" onClick="{{openCookies}}" style="padding: 0; font: inherit; color: #ffffff; background: none; border: 0; text-decoration: underline; cursor: pointer">Настройки за бисквитки</button>
+</div>
+</footer>
+<sc-if value="{{askCookies}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Съгласие за бисквитки" style="position: sticky; bottom: 0; z-index: 5; background: #ffffff; color: #121418; border-top: 3px solid #121418">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px">
+<p style="margin: 0; flex: 3 1 420px; font-size: 17px; line-height: 1.45">С твое съгласие ползваме бисквитки на Meta, за да измерваме рекламите си и да ги показваме на подходящи хора. Ако откажеш, страницата работи по същия начин. <a href="Privacy.dc.html">Научи повече</a></p>
+<div style="flex: 1 1 290px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{declineCookies}}" style="flex: 1 1 130px; min-height: 48px; padding: 10px 22px; font: inherit; font-weight: 700; color: #121418; background: #ffffff; border: 2px solid #121418; border-radius: 999px; cursor: pointer">Отказвам</button>
+<button type="button" onClick="{{acceptCookies}}" style="flex: 1 1 130px; min-height: 48px; padding: 10px 22px; font: inherit; font-weight: 700; color: #121418; background: #ffffff; border: 2px solid #121418; border-radius: 999px; cursor: pointer">Приемам</button>
+</div>
+</div>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"calendlyUrl":{"editor":"text","default":"https://calendly.com/pressiann069/free-consultation"},"$preview":{"width":1280,"height":3909}}'>
+class Component extends DCLogic {
+  state = { team: false, missing: false, cookies: null };
+  renderVals() {
+    const t = this.state.team;
+    const url = (this.props.calendlyUrl ?? 'https://calendly.com/pressiann069/free-consultation').trim();
+    return {
+      roles: ['Стратег', 'Копирайтър', 'Оператор', 'Монтажист', 'Дизайнер', 'Отговаря на коментари в 23:00'].map((name) => ({ name })),
+      who: t ? 'Екипът' : 'Ти',
+      tag: t ? '#c3ccff' : '#ffb21e',
+      boardTitle: t ? 'Маркетинг отделът ти с нас' : 'Маркетинг отделът ти в момента',
+      flipLabel: t ? 'Върни ме обратно' : 'Предай щафетата',
+      flip: () => this.setState({ team: !this.state.team }),
+      askCookies: this.state.cookies === null,
+      acceptCookies: () => this.setState({ cookies: 'yes' }),
+      declineCookies: () => this.setState({ cookies: 'no' }),
+      openCookies: () => this.setState({ cookies: null }),
+      bookUrl: url || '#book',
+      missing: this.state.missing && !url,
+      book: () => { if (!url) this.setState({ missing: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
