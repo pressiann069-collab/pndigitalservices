@@ -293,6 +293,7 @@ details p{padding-bottom:20px;color:var(--muted);max-width:68ch}
 .cinfo{display:grid;gap:10px}
 .cinfo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--band-line);border-radius:12px;flex-wrap:wrap}
 .cinfo-row span{font-family:var(--f-mono);font-size:.75rem;color:var(--band-muted);letter-spacing:.1em;text-transform:uppercase}
+.book-direct a{color:var(--band-ink);font-weight:700;text-underline-offset:3px}
 .chat-btns{display:flex;flex-wrap:wrap;gap:8px}
 .chat-btn{display:inline-flex;align-items:center;padding:.5em 1.05em;border-radius:999px;border:1.5px solid var(--band-line);text-decoration:none;font-weight:600;font-size:.9rem;transition:border-color .15s ease}
 .chat-btn:hover{border-color:var(--band-ink)}
@@ -345,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="bg/" hreflang="bg" lang="bg">BG</a></div>
-      <a class="btn btn-primary" href="#contact"><span class="lbl-long">Free consultation</span><span class="lbl-short">Free call</span></a>
+      <a class="btn btn-primary" href="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-bg="https://pndigital-team.netlify.app/bg/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-en="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book"><span class="lbl-long">Free consultation</span><span class="lbl-short">Free call</span></a>
     </div>
   </div>
 </header>
@@ -628,7 +629,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <h3>Want a similar strategy for your business?</h3>
           <p>Tell us about your goals and we'll show you where we would start. The first call is free.</p>
         </div>
-        <a class="btn btn-primary" href="#contact">Book a free consultation</a>
+        <a class="btn btn-primary" href="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-bg="https://pndigital-team.netlify.app/bg/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-en="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book">Book a free consultation</a>
       </div>
     </div>
   </section>
@@ -751,6 +752,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <p class="eyebrow">Contact</p>
         <h2>Let's talk about your business</h2>
         <p>Fill in the form and we'll call you back within one working day. The first consultation is free.</p>
+        <p class="book-direct">Prefer to pick a time yourself? <a href="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-bg="https://pndigital-team.netlify.app/bg/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book" data-href-en="https://pndigital-team.netlify.app/?utm_source=website&amp;utm_medium=referral&amp;utm_campaign=main_site#book">Book a 20-minute call</a></p>
         <div class="cinfo">
           <div class="cinfo-row"><span>Email</span><b><a href="mailto:pndigitalservices@gmail.com">pndigitalservices@gmail.com</a></b></div>
           <div class="cinfo-row"><span>Phone</span><b><a href="tel:+359882738305">+359 88 273 8305</a></b></div>
@@ -805,6 +807,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "Prefer to pick a time yourself?":"Предпочитате сами да изберете час?",
+    "Book a 20-minute call":"Запазете 20-минутен разговор",
     "Your website, accounts and data stay yours":"Сайтът, профилите и данните остават ваши",
     "Payment plan":"Начин на плащане",
     "Monthly":"Месечно",
@@ -1097,6 +1101,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   }
   function applyLang(){
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-href-bg]').forEach(a=>{
+      if(!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute('href');
+      a.setAttribute('href', lang==='bg' ? a.dataset.hrefBg : a.dataset.hrefEn);
+    });
     if(STATIC){ update(); return; }
     const skip = new Set(['sOnce','sMonth','sYear','sTotal','sPick','formMsg','sDiscSocial','sDiscPkg','fpAmount','fpUnit','fpNote']);
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n=>{
