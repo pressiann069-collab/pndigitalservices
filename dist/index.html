@@ -165,6 +165,27 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 @media (max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.cases,.cases-copy{grid-template-columns:1fr}}
 
+/* FLAGSHIP: COMPLETE BUSINESS SYSTEM */
+.flagship{background:var(--band);color:var(--band-ink);border-radius:var(--r);padding:clamp(24px,4vw,44px);margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);align-items:start;box-shadow:0 0 0 2px var(--signal)}
+.flag-main{display:grid;gap:16px;align-content:start}
+.flag-badge{justify-self:start;font:600 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:var(--signal);color:#121418;padding:.6em .9em;border-radius:999px}
+.flagship h3{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.025em}
+.flag-lead{color:var(--band-muted);font-size:1.02rem}
+.flag-facts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.95rem}
+.flag-facts li::before{content:"✓ ";color:var(--signal);font-weight:700}
+.flag-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:14px;border-top:1px dashed var(--band-line)}
+.flag-price span{color:var(--band-muted)}
+.flag-price b{font:800 clamp(2rem,4vw,2.8rem)/1 var(--f-display);letter-spacing:-.03em}
+.flag-price small{flex-basis:100%;font-family:var(--f-mono);font-size:.78rem;color:var(--band-muted)}
+.flagship .btn-primary{justify-self:start;background:var(--accent);color:#fff}
+.flag-mods-title{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted);margin-bottom:12px}
+.flag-mods ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flag-mods li{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--band-line);border-radius:12px;min-width:0}
+.flag-mods li b{font-weight:700;font-size:.95rem}
+.flag-mods li span{color:var(--band-muted);font-size:.84rem;line-height:1.45}
+@media (max-width:960px){.flagship{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.flag-mods ul{grid-template-columns:minmax(0,1fr)}}
+
 /* SOCIAL MEDIA BY PLATFORM */
 .plat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .plat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:10px;min-width:0}
@@ -357,6 +378,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <h2>Everything your business needs online</h2>
         <p>Pick a single service or combine several into a package. One team does it all, so your website, ads and posts look like they belong together.</p>
       </div>
+      <article class="flagship" id="complete-system">
+        <div class="flag-main">
+          <span class="flag-badge">Flagship · Everything connected</span>
+          <h3>Complete Business System</h3>
+          <p class="flag-lead">Every part of your marketing, built together and connected into one system: strategy, brand, website, ads, SEO, social media, email and tracking. Every enquiry is captured, followed up and measured automatically.</p>
+          <ul class="flag-facts">
+            <li>Delivery in 4–6 weeks</li>
+            <li>30 days of support after launch</li>
+            <li>One person leads the whole project</li>
+          </ul>
+          <div class="flag-price"><span>from</span> <b>€5,999</b><small>one-off, excl. VAT and ad budget</small></div>
+          <a class="btn btn-primary" href="#contact" id="flagCta">Book a free strategy call</a>
+        </div>
+        <div class="flag-mods">
+          <p class="flag-mods-title">What's included</p>
+          <ul>
+            <li><b>Strategy</b><span>Market and competitor research, buyer personas, positioning and a 90-day plan</span></li>
+            <li><b>Brand</b><span>Logo, visual identity, brand guide and tone of voice</span></li>
+            <li><b>Website or online store</b><span>Pages built to convert, with copywriting and landing pages</span></li>
+            <li><b>Tracking and analytics</b><span>GA4, Tag Manager, Meta Pixel, conversion tracking and a live dashboard</span></li>
+            <li><b>SEO</b><span>Technical SEO, keyword research, Google Business Profile and 4 articles</span></li>
+            <li><b>Google Ads and Meta Ads</b><span>Search, retargeting and lead campaigns with ad creatives</span></li>
+            <li><b>Social media</b><span>All profiles set up, content plan, templates and 30 days of content</span></li>
+            <li><b>Email and CRM</b><span>Lead pipeline, lead magnet, welcome and follow-up automations</span></li>
+            <li><b>AI photos and video</b><span>Product visuals and short videos for ads and social media</span></li>
+            <li><b>Everything connected</b><span>Form → CRM → email → report, plus team training and handover</span></li>
+          </ul>
+        </div>
+      </article>
       <div class="services-grid">
         <article class="svc">
           <div class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 21h8"></path></svg></div>
@@ -704,7 +754,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         </div>
         <div class="fld"><label for="f-service">What do you need?</label>
           <select id="f-service" name="service">
-            <option>Package from the configurator</option><option>Website</option><option>Online store</option><option>Paid advertising</option><option>Social media</option><option>Branding and design</option><option>AI photos and video</option><option>Email marketing and SEO</option><option>Not sure yet</option>
+            <option>Complete Business System</option><option>Package from the configurator</option><option>Website</option><option>Online store</option><option>Paid advertising</option><option>Social media</option><option>Branding and design</option><option>AI photos and video</option><option>Email marketing and SEO</option><option>Not sure yet</option>
           </select>
         </div>
         <div class="fld"><label for="f-msg">Tell us briefly about your business</label><textarea id="f-msg" name="message" placeholder="What do you do and what do you want to achieve?"></textarea></div>
@@ -736,6 +786,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "Strategy":"Стратегия",
+    "Market and competitor research, buyer personas, positioning and a 90-day plan":"Проучване на пазара и конкурентите, профил на клиента, позициониране и план за 90 дни",
+    "Brand":"Бранд",
+    "Logo, visual identity, brand guide and tone of voice":"Лого, визуална идентичност, бранд ръководство и тон на комуникация",
+    "Website or online store":"Сайт или онлайн магазин",
+    "Pages built to convert, with copywriting and landing pages":"Страници, направени да продават, с текстове и лендинг страници",
+    "Tracking and analytics":"Проследяване и анализ",
+    "GA4, Tag Manager, Meta Pixel, conversion tracking and a live dashboard":"GA4, Tag Manager, Meta Pixel, проследяване на конверсии и табло с резултати",
+    "Technical SEO, keyword research, Google Business Profile and 4 articles":"Техническо SEO, проучване на ключови думи, Google Business профил и 4 статии",
+    "Google Ads and Meta Ads":"Google Ads и Meta Ads",
+    "Search, retargeting and lead campaigns with ad creatives":"Кампании в търсачката, ремаркетинг и кампании за запитвания, с готови визии",
+    "All profiles set up, content plan, templates and 30 days of content":"Настроени профили, контент план, шаблони и съдържание за 30 дни",
+    "Email and CRM":"Имейл и CRM",
+    "Lead pipeline, lead magnet, welcome and follow-up automations":"Система за запитвания, безплатен материал, автоматични имейли за посрещане и проследяване",
+    "Product visuals and short videos for ads and social media":"Продуктови визии и кратки видеа за реклами и социални мрежи",
+    "Everything connected":"Всичко свързано",
+    "Form → CRM → email → report, plus team training and handover":"Форма → CRM → имейл → отчет, плюс обучение на екипа и предаване",
+    "Flagship · Everything connected":"Водещ пакет · Всичко свързано",
+    "Complete Business System":"Цялостна бизнес система",
+    "Every part of your marketing, built together and connected into one system: strategy, brand, website, ads, SEO, social media, email and tracking. Every enquiry is captured, followed up and measured automatically.":"Всяка част от маркетинга ви, изградена заедно и свързана в една система: стратегия, бранд, сайт, реклами, SEO, социални мрежи, имейл и проследяване. Всяко запитване се улавя, проследява и измерва автоматично.",
+    "Delivery in 4–6 weeks":"Изработка за 4–6 седмици",
+    "30 days of support after launch":"30 дни поддръжка след старта",
+    "One person leads the whole project":"Един човек води целия проект",
+    "one-off, excl. VAT and ad budget":"еднократно, без ДДС и рекламен бюджет",
+    "Book a free strategy call":"Запазете безплатен разговор за стратегия",
+    "What's included":"Какво включва",
     "For brands that sell with visuals.":"За брандове, които продават с визия.",
     "12 posts: photos and carousels":"12 поста: снимки и карусели",
     "4 Reels":"4 Reels",
@@ -1022,8 +1098,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   lang = STATIC ? document.documentElement.lang : (saved || ((navigator.language||'').toLowerCase().startsWith('bg') ? 'bg' : 'en'));
   applyLang();
 
+  el('flagCta').addEventListener('click',()=>{ el('f-service').selectedIndex = 0; });
   el('sCta').addEventListener('click',()=>{
-    const sel = el('f-service'); sel.selectedIndex = 0;
+    const sel = el('f-service'); sel.selectedIndex = 1;
     const msg = el('f-msg');
     if(!summary) return;
     const pkgLine = /^(Package|Пакет):[^\n]*/;
