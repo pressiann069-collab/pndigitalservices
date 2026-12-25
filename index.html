@@ -184,6 +184,8 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .plat-note p{color:var(--muted);max-width:62ch}
 .plat-note b{color:var(--ink)}
 .svc-price a{color:var(--accent);font-weight:600;white-space:nowrap}
+.opt-system{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 6%,transparent)}
+.opt-system .opt-name{font-size:1.05rem}
 .calc-group{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);margin-top:8px}
 .calc-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt-s{padding:14px 16px;gap:12px}
@@ -617,6 +619,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
       <div class="calc">
         <div class="calc-opts" id="calcOpts">
+          <label class="opt opt-system"><input type="checkbox" id="o-system" data-name="Complete Business System" data-once="5999"><span><span class="opt-name">Complete Business System</span><br><span class="opt-desc">Everything in one connected system: strategy, brand, website, ads, SEO, social media, email and CRM. Replaces the options below.</span></span><span class="opt-price">€5,999<small>one-off · starting price</small></span></label>
+          <p class="calc-group">Or build your own package</p>
           <label class="opt"><input type="checkbox" id="o-site" data-name="Business website" data-once="490" checked><span><span class="opt-name">Business website</span><br><span class="opt-desc">Up to 5 pages, contact form, basic SEO</span></span><span class="opt-price">€490<small>one-off</small></span></label>
           <label class="opt"><input type="checkbox" id="o-shop" data-name="Online store" data-once="1290"><span><span class="opt-name">Online store</span><br><span class="opt-desc">Products, card payments, courier delivery</span></span><span class="opt-price">€1,290<small>one-off</small></span></label>
           <label class="opt"><input type="checkbox" id="o-brand" data-name="Logo and branding" data-once="390"><span><span class="opt-name">Logo and branding</span><br><span class="opt-desc">Logo, colour palette, fonts, short brand guide</span></span><span class="opt-price">€390<small>one-off</small></span></label>
@@ -772,6 +776,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const STATIC = document.documentElement.dataset.static === '1';
   const T = k => (lang==='bg' && BG[k]) || k;
   const BG = {
+    "Everything in one connected system: strategy, brand, website, ads, SEO, social media, email and CRM. Replaces the options below.":"Всичко в една свързана система: стратегия, бранд, сайт, реклами, SEO, социални мрежи, имейл и CRM. Заменя опциите по-долу.",
+    "one-off · starting price":"еднократно · начална цена",
+    "Or build your own package":"Или сглобете свой пакет",
     "Strategy":"Стратегия",
     "Market and competitor research, buyer personas, positioning and a 90-day plan":"Проучване на пазара и конкурентите, профил на клиента, позициониране и план за 90 дни",
     "Brand":"Бранд",
@@ -1077,6 +1084,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   const EXCLUSIVE = {'o-site':'o-shop','o-shop':'o-site'};
   opts.forEach(o=>o.addEventListener('change',()=>{
     if(o.checked && EXCLUSIVE[o.id]) el(EXCLUSIVE[o.id]).checked = false;
+    // The Complete Business System already includes everything else.
+    if(o.checked && o.id==='o-system') opts.forEach(x=>{ if(x!==o) x.checked = false; });
+    else if(o.checked) el('o-system').checked = false;
     update();
   }));
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
